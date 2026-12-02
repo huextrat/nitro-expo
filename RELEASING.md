@@ -28,27 +28,22 @@ Nothing is published by hand (see [How publishing is set up](#how-publishing-is-
 
 To release, merge the version pull request.
 
-## Beta and release candidates
+## Betas and release candidates
 
-The repository is in **beta** pre-release mode (`.changeset/pre.json`): versions look like `0.1.0-beta.0`,
-`0.1.0-beta.1`...
-
-Which npm tag a pre-release gets depends on whether a stable version exists (changesets' rule, not ours):
-
-- **Before the first stable release** (now), every version of the packages is a beta, so changesets publishes
-  each new beta under `latest` and leaves `beta` alone: `npm install nitro-expo` gets the newest beta. The docs
-  therefore use `bunx nitro-expo setup`, without a tag. Do not add a `beta` tag by hand: nothing would move it.
-- **Once a stable version exists**, pre-releases go to the `beta` (or `rc`) tag and `latest` stays on the
-  stable version: `npm install nitro-expo@beta` gets the newest beta.
+Releases are stable by default: a merged version pull request publishes `0.1.1`, `0.2.0`... under the
+`latest` npm tag. To try changes before a stable release, enter pre-release mode in a pull request:
 
 | Goal | Command (commit the result in a pull request) |
 |---|---|
-| Move from beta to release candidates | `bun changeset pre exit && bun changeset pre enter rc` → next versions `0.1.0-rc.0`, tag `rc` |
-| Publish a stable release | `bun changeset pre exit` → next version `0.1.0`, tag `latest` |
-| Start the next beta cycle | `bun changeset pre enter beta` |
+| Start a beta cycle | `bun changeset pre enter beta` → next versions like `0.2.0-beta.0`, tag `beta` |
+| Move from beta to release candidates | `bun changeset pre exit && bun changeset pre enter rc` → `0.2.0-rc.0`, tag `rc` |
+| End the cycle with a stable release | `bun changeset pre exit` → `0.2.0`, tag `latest` |
 
-Pre-release versions are cumulative: each merged version pull request publishes the next `-beta.N` with every
-changeset since the cycle started, and the stable release that ends the cycle gets one combined changelog entry.
+While the repository is in pre-release mode (`.changeset/pre.json`), each merged version pull request publishes
+the next `-beta.N` under the `beta` tag, and `latest` stays on the last stable version: `npm install nitro-expo`
+gets the stable one, `npm install nitro-expo@beta` the newest beta. Pre-release versions are cumulative: the
+stable release that ends the cycle gets one combined changelog entry, built from the changesets kept in
+`.changeset/pre/`.
 
 ## How publishing is set up
 
