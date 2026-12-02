@@ -4,9 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+    # `closed` starts a run in the pull request's group, which cancels the one still building after
+    # a merge or a close; that run then skips every job.
+    types: [opened, synchronize, reopened, closed]
 
+# One run per pull request (or per branch for pushes): a newer one cancels the one in progress.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -15,6 +19,8 @@ permissions:
 jobs:
   checks:
     name: Checks
+    # The native builds need these checks, so they are skipped too.
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
