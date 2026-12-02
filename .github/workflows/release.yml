@@ -1,0 +1,46 @@
+name: Release
+
+# On every push to main, changesets/action either opens (or updates) a "Version packages" pull
+# request from the pending changesets, or, once that pull request is merged, publishes the new
+# versions to npm. In pre-release mode (.changeset/pre.json) versions are 0.x.y-beta.N or -rc.N
+# and are published under the beta / rc dist-tag. See RELEASING.md.
+on:
+  push:
+    branches: [main]
+
+concurrency: release
+
+permissions:
+  contents: write # version commits and tags
+  pull-requests: write # the "Version packages" pull request
+  id-token: write # npm trusted publishing (provenance), no npm token stored in the repository
+
+jobs:
+  release:
+    name: Version or publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
+      - run: bun install --frozen-lockfile
+      - uses: changesets/action@v1
+        with:
+          version: bun run version-packages
+          publish: bun run release
+          title: 'chore: version packages'
+          commit: 'chore: version packages'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
+          # Only for the first publication, before trusted publishing is configured (RELEASING.md).
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

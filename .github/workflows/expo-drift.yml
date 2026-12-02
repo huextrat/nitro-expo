@@ -1,0 +1,61 @@
+name: Expo drift
+
+# Every Monday, builds the example app against the newest npm releases of the supported Expo SDK
+# (all expo-* modules and expo-modules-core). A failure means an Expo patch release broke the
+# layer: fix it before users upgrade. It opens an issue so nobody has to watch the runs.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  build:
+    name: ${{ matrix.platform }} with the latest Expo releases
+    runs-on: ${{ matrix.platform == 'ios' && 'macos-26' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, android]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Use the latest Expo releases of the supported SDK
+        run: bun scripts/use-latest-expo.ts
+      - name: Install (runs nitro-expo link, then nitro-ui prepare)
+        working-directory: example
+        run: bun install
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - if: matrix.platform == 'android'
+        name: Build Android
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14206865" > /dev/null
+          cd example/android && ./gradlew :app:assembleDebug -PnitroUIAbis=x86_64 --console=plain
+      - if: matrix.platform == 'ios'
+        name: Build iOS
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)"
+          cd example && xcodebuild -project ios/NitroUI.xcodeproj -scheme NitroUI -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath .nitro/build CODE_SIGNING_ALLOWED=NO build
+      - if: failure()
+        name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Expo drift: ${{ matrix.platform }} build fails with the latest Expo releases"
+          if [ -z "$(gh issue list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --body "The weekly build against the newest Expo SDK releases failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi

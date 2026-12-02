@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      # README compatibility table in sync with compatibility.json.
+      - run: bun run check
+      - name: Changeset
+        if: github.event_name == 'pull_request'
+        # Every pull request that changes a package says how (`bun changeset`), or adds an empty
+        # changeset (`bun changeset --empty`) when it does not need a release.
+        run: bunx changeset status --since=origin/${{ github.base_ref }}
+
+  android:
+    name: Android (example app)
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Install Android NDK 29 (required by NitroUI)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14206865" > /dev/null
+      - name: Install (runs nitro-expo link, then nitro-ui prepare)
+        working-directory: example
+        run: bun install --frozen-lockfile
+      - name: Build
+        working-directory: example/android
+        run: ./gradlew :app:assembleDebug -PnitroUIAbis=x86_64 --console=plain
+
+  ios:
+    name: iOS (example app)
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Select Xcode 27 (required by NitroUI)
+        run: |
+          xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$xcode" ]; then echo "::error::Xcode 27 is not installed on this runner image"; exit 1; fi
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+      - name: Install (runs nitro-expo link, then nitro-ui prepare)
+        working-directory: example
+        run: bun install --frozen-lockfile
+      - name: Build
+        working-directory: example
+        run: >
+          xcodebuild -project ios/NitroUI.xcodeproj -scheme NitroUI -configuration Debug
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath .nitro/build
+          CODE_SIGNING_ALLOWED=NO build
