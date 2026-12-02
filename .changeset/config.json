@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "changelog": ["@changesets/changelog-github", { "repo": "huextrat/nitro-expo" }],
+  "commit": false,
+  "ignore": [],
+  "fixed": [["nitro-expo", "@nitro-expo/expo", "@nitro-expo/expo-modules-core", "@nitro-expo/react-native"]],
+  "linked": [],
+  "updateInternalDependencies": "patch"
+}

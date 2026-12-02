@@ -1,0 +1,18 @@
+{
+  "name": "nitro-expo-repo",
+  "private": true,
+  "description": "Repository tooling for nitro-expo: versioning, release and checks. The packages live in packages/, the example app in example/.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "changeset": "changeset",
+    "version-packages": "changeset version && bun install --lockfile-only && (cd example && bun install --lockfile-only) && bun packages/nitro-expo/scripts/compat-table.ts",
+    "release": "changeset publish",
+    "check": "bun packages/nitro-expo/scripts/compat-table.ts --check"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@changesets/changelog-github": "2.0.0"
+  }
+}

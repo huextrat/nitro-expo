@@ -1,0 +1,3 @@
+[install]
+# The packages' Expo dependencies declare react-native as a peer; it is never needed here.
+peer = false
