@@ -5,7 +5,7 @@
 **Use Expo modules in [NitroUI](https://nitro-ui.com) apps.**<br>
 Same imports, same APIs, unchanged module code, on iOS and Android.
 
-[![npm](https://img.shields.io/npm/v/nitro-expo/beta?label=npm%20%28beta%29&color=cb3837)](https://www.npmjs.com/package/nitro-expo)
+[![npm](https://img.shields.io/npm/v/nitro-expo?label=npm&color=cb3837)](https://www.npmjs.com/package/nitro-expo)
 [![CI](https://github.com/huextrat/nitro-expo/actions/workflows/ci.yml/badge.svg)](https://github.com/huextrat/nitro-expo/actions/workflows/ci.yml)
 [![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020)](#compatibility)
 [![NitroUI](https://img.shields.io/badge/NitroUI-0.2-ff5a1f)](https://nitro-ui.com)
@@ -73,7 +73,7 @@ such split: both Expo module styles work.
 **1. Set up your NitroUI app** (created with `bunx create-nitro-ui`), from its root:
 
 ```bash
-bunx nitro-expo@beta setup
+bunx nitro-expo setup
 ```
 
 **2. Add Expo modules**, with versions from the Expo SDK 58 release (see the table):

@@ -31,8 +31,15 @@ To release, merge the version pull request.
 ## Beta and release candidates
 
 The repository is in **beta** pre-release mode (`.changeset/pre.json`): versions look like `0.1.0-beta.0`,
-`0.1.0-beta.1`... and are published under the `beta` npm tag, so `npm install nitro-expo` does not pick them
-up; `npm install nitro-expo@beta` does.
+`0.1.0-beta.1`...
+
+Which npm tag a pre-release gets depends on whether a stable version exists (changesets' rule, not ours):
+
+- **Before the first stable release** (now), every version of the packages is a beta, so changesets publishes
+  each new beta under `latest` and leaves `beta` alone: `npm install nitro-expo` gets the newest beta. The docs
+  therefore use `bunx nitro-expo setup`, without a tag. Do not add a `beta` tag by hand: nothing would move it.
+- **Once a stable version exists**, pre-releases go to the `beta` (or `rc`) tag and `latest` stays on the
+  stable version: `npm install nitro-expo@beta` gets the newest beta.
 
 | Goal | Command (commit the result in a pull request) |
 |---|---|
@@ -73,8 +80,8 @@ trusted publisher on a package that already exists, so the very first version is
    git push --follow-tags
    ```
 
-   `bun run release` publishes the four packages under the `beta` tag (pre-release mode) and creates the git
-   tags.
+   `bun run release` publishes the four packages (under `latest`, as they have no stable version yet) and
+   creates the git tags.
 3. **Add the trusted publisher** for each of the four packages, either on npmjs.com (package → Settings →
    Trusted publishing → GitHub Actions: repository `huextrat/nitro-expo`, workflow `release.yml`, allow
    `npm publish`) or with npm 11.15 or later:
