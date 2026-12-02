@@ -1,0 +1,61 @@
+name: Bug report
+description: An Expo module fails to build, load or behave as in an Expo app.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. First check the [compatibility table](https://github.com/huextrat/nitro-expo#compatibility): a module marked ❌ on your platform is a known limitation.
+  - type: input
+    id: module
+    attributes:
+      label: Expo module and version
+      placeholder: expo-haptics 58.0.8
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options: [iOS, Android]
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      multiple: true
+      options: [Debug, Release]
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: nitro-expo, NitroUI, Xcode or Android Studio, and the simulator, emulator or device.
+      placeholder: |
+        nitro-expo 0.1.0-beta.3
+        NitroUI 0.2.0
+        Xcode 27.2, iPhone 18 simulator (iOS 27.2)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. The smallest code that shows it helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: link-output
+    attributes:
+      label: Output of `nitro-expo link`
+      description: Run `bunx nitro-expo link` from your app's root and paste what it prints (the per-module report).
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build error or logs
+      description: The first compiler error, the JS error, or the native crash log.
+      render: text
