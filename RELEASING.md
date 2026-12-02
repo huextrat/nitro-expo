@@ -13,8 +13,8 @@ bun changeset
 ```
 
 Pick the bump (patch for fixes, minor for new modules or features, major for breaking changes) and write one
-or two sentences for users; they end up in the changelog. A pull request that needs no release (docs, CI,
-example app) adds an empty one with `bun changeset --empty`. CI checks that every pull request has one.
+or two sentences for users; they end up in the changelog. CI checks that every pull request changing
+`packages/` has one; other pull requests (docs, CI, example app) need none.
 
 ## Publishing
 

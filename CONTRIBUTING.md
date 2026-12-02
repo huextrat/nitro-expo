@@ -112,8 +112,8 @@ For reference, moving from expo-modules-core 58.0.26 to 58.0.30 took three adjus
 
 - `bun run check` (from the repository root): the README compatibility table matches `compatibility.json`.
   CI runs the same check, plus Android and iOS builds of the example.
-- `bun changeset`: describe your change for the changelog, or `bun changeset --empty` if it needs no release.
-  See [RELEASING.md](RELEASING.md).
+- `bun changeset` if you changed something under `packages/`: describe it for the changelog. See
+  [RELEASING.md](RELEASING.md).
 
 ## Rules
 
