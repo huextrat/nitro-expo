@@ -1,0 +1,36 @@
+name: Module support
+description: Ask for an Expo module to be supported (or tried) on a platform.
+labels: [module]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        nitro-expo runs Expo's published module code unchanged, so support usually depends on how the module is written: on Android, only modules published with Expo Modules v2 can run (see [why](https://github.com/huextrat/nitro-expo#compatibility)). You can already try a module the table does not support with `"nitroExpo": { "include": ["expo-…"] }` in your app's `package.json`.
+  - type: input
+    id: module
+    attributes:
+      label: Expo module and version
+      placeholder: expo-localization 58.0.5
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options: [iOS, Android]
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What you need it for
+      description: The APIs of the module you use.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What happens when you try it
+      description: Output of `bunx nitro-expo link`, then the build or runtime error with `nitroExpo.include`, if you tried.
+      render: text

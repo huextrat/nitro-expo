@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue
+    url: https://github.com/huextrat/nitro-expo/security/advisories/new
+    about: Report a vulnerability privately, not in a public issue.
+  - name: NitroUI questions
+    url: https://nitro-ui.com
+    about: Questions about NitroUI itself, outside Expo modules.
