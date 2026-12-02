@@ -101,6 +101,16 @@ export const demos: ExpoModuleDemo[] = [
     ],
   },
   {
+    id: 'expo-store-review',
+    nativeName: 'ExpoStoreReview',
+    summary: 'Asks the user to rate the app with the system review prompt.',
+    actions: [
+      { label: 'isAvailableAsync()', run: async () => (await import('expo-store-review')).isAvailableAsync() },
+      { label: 'hasAction()', run: async () => (await import('expo-store-review')).hasAction() },
+      { label: 'requestReview()', run: async () => (await import('expo-store-review')).requestReview() },
+    ],
+  },
+  {
     id: 'expo-sharing',
     nativeName: 'ExpoSharing',
     summary: 'Opens the system share sheet.',

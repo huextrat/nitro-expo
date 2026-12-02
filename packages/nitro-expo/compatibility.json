@@ -72,10 +72,12 @@
       "checked": "isAvailableAsync, shareAsync (share sheet, promise resolved on dismissal)"
     },
     "expo-store-review": {
-      "ios": "unsupported",
+      "version": "58.0.3",
+      "ios": "supported",
       "android": "unsupported",
+      "checked": "isAvailableAsync, hasAction, requestReview (system review prompt)",
       "notes": {
-        "ios": "NitroUI's bundler does not resolve `.native.js` files, so its JS loads the web stand-in of the native module.",
+        "ios": "storeUrl() is null: NitroUI apps have no Expo app config.",
         "android": "Legacy Android API."
       }
     },

@@ -142,12 +142,13 @@ React Native. `setup` installs three small packages under those names, as npm al
 - `@nitro-expo/expo-modules-core`: the public API module packages use (`requireNativeModule`, `EventEmitter`,
   `NativeModule`, `CodedError`...), backed by `globalThis.expo`;
 - `@nitro-expo/expo`: re-exports the previous one;
-- `@nitro-expo/react-native`: only what supported modules import: `Platform` (from `nitro-ui-core`), an
-  `AppState` that is always active and an empty `NativeModules`. Anything
+- `@nitro-expo/react-native`: only what supported modules import: `Platform` and `Linking` (from
+  `nitro-ui-core`), an `AppState` that is always active and an empty `NativeModules`. Anything
   else fails at bundle time, on purpose.
 
-NitroUI's bundler has no aliases, so plain Node resolution does the substitution. It also ignores platform files
-(`.native.js`, `.ios.js`), so a module that needs one is listed as unsupported. The real `expo-modules-core`
+NitroUI's bundler has no aliases, so plain Node resolution does the substitution. It does not resolve platform
+files either (`Module.ios.js`, `Module.native.js`), where some Expo packages keep their native bindings: `setup`
+patches it (`patches/nitro-ui-bundler@0.2.0.patch`) to try them first, as Metro does. The real `expo-modules-core`
 is a dependency of `nitro-expo` under the alias `expo-modules-core-native`, for its native sources only.
 
 ## `setup` and `link`
@@ -169,6 +170,7 @@ is a dependency of `nitro-expo` under the alias `expo-modules-core-native`, for 
 | Workaround | Where | Upstream change that would remove it |
 |---|---|---|
 | `nitro-ui-cli` patch for iOS 16.4 | `patches/` | NitroUI: a configurable iOS platform for the app package |
+| `nitro-ui-bundler` patch for platform files | `patches/` | NitroUI: resolve `.ios.js` / `.android.js` / `.native.js` files |
 | `nitro-expo/install` import | `setup` | NitroUI: a hook when a JS runtime is created |
 | `ReactNativeVersion.h` header | `expo/ExpoModulesJSI/shims/jsi` | Expo: detect the JSI version from JSI, not from React Native |
 | `-assert-config Release` on `ExpoModulesJSI` | `Package.template.swift` | Expo: let the host supply the JS-thread check |
@@ -186,6 +188,3 @@ These come from NitroUI, not from nitro-expo, but show up when using it:
   ("one Activity per process"); the next launch works.
 - `bundleReleaseJavaScript` does not notice changes in workspace packages outside the app and can ship a stale
   bundle; touch a file of the app to force a new bundle.
-- The bundler does not resolve platform files (`.native.js`, `.ios.js`, `.android.js`): a module whose JS keeps
-  its native binding in such a file gets the web version instead. This is why expo-store-review is not
-  supported.

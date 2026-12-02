@@ -45,9 +45,9 @@ await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) // in a NitroUI app
 | [expo-device](https://docs.expo.dev/versions/latest/sdk/device/) | 58.0.5 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
 | [expo-keep-awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/) | 58.0.4 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
 | [expo-sharing](https://docs.expo.dev/versions/latest/sdk/sharing/) | 58.0.24 | ✅ | ❌ | **iOS:** No incoming shares (`useIncomingShare`): they need Expo's share extension setup.<br>**Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
+| [expo-store-review](https://docs.expo.dev/versions/latest/sdk/storereview/) | 58.0.3 | ✅ | ❌ | **iOS:** storeUrl() is null: NitroUI apps have no Expo app config.<br>**Android:** Legacy Android API. |
 | [expo-localization](https://docs.expo.dev/versions/latest/sdk/localization/) | — | ❌ | ❌ | **iOS:** Imports React Native `RCTI18nUtil` (right-to-left layout).<br>**Android:** Legacy Android API. |
 | [expo-notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) | — | ❌ | ❌ | **iOS:** App delegate hooks, permissions, task manager.<br>**Android:** Legacy Android API, Firebase services. |
-| [expo-store-review](https://docs.expo.dev/versions/latest/sdk/storereview/) | — | ❌ | ❌ | **iOS:** NitroUI's bundler does not resolve `.native.js` files, so its JS loads the web stand-in of the native module.<br>**Android:** Legacy Android API. |
 
 ✅ supported and verified · 🟡 not tested yet · ❌ not supported. Expo SDK 58
 (expo-modules-core 58.2.0). Generated from
@@ -108,6 +108,7 @@ It only adds what is missing, prints every change, and stops if your app depends
 | `postinstall`: `nitro-expo link && nitro-ui prepare` | Prepares the native build from your Expo modules before NitroUI's own step |
 | `bunfig.toml`: `[install] peer = false` | Expo packages list React Native as a peer dependency; it must never be installed |
 | iOS deployment target 16.4, plus a one-line patch of `nitro-ui-cli` | Expo's Swift code needs iOS 16.4; NitroUI 0.2 generates its app package for iOS 16.0 |
+| A small patch of `nitro-ui-bundler` | Resolves platform files (`Module.ios.js`, `Module.native.js`) as Metro does: some Expo packages keep their native bindings there |
 | `import 'nitro-expo/install'` as the first line of `src/index.tsx` | Starts Expo's runtime before any Expo module loads |
 
 </details>
