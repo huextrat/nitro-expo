@@ -32,11 +32,11 @@
     "expo-video-thumbnails": "58.0.3",
     "expo-web-browser": "58.1.0",
     "nitro-expo": "workspace:*",
-    "nitro-ui-cli": "0.2.0",
-    "nitro-ui-core": "0.2.0",
-    "nitro-ui-glass": "0.2.0",
-    "nitro-ui-navigation": "0.2.0",
-    "nitro-ui-renderer": "0.2.0",
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-glass": "0.3.0",
+    "nitro-ui-navigation": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
     "react": "19.3.0",
     "react-native": "link:../packages/react-native-shim"
   },
@@ -61,7 +61,7 @@
     "typescript": "7.0.2"
   },
   "patchedDependencies": {
-    "nitro-ui-cli@0.2.0": "patches/nitro-ui-cli@0.2.0.patch",
-    "nitro-ui-bundler@0.2.0": "patches/nitro-ui-bundler@0.2.0.patch"
+    "nitro-ui-cli@0.3.0": "patches/nitro-ui-cli@0.3.0.patch",
+    "nitro-ui-bundler@0.3.0": "patches/nitro-ui-bundler@0.3.0.patch"
   }
 }

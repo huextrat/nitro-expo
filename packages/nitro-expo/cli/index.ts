@@ -3,7 +3,7 @@
 //   nitro-expo setup   Configure a NitroUI app once. Safe to run again: it only adds what is missing.
 //   nitro-expo link    Prepare the native build from the installed Expo modules. Runs before
 //                      `nitro-ui prepare` (setup adds it to the app's postinstall).
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
 const packageRoot = resolve(import.meta.dir, '..')
@@ -113,15 +113,25 @@ function setup(source: string | undefined) {
   //    - nitro-ui-cli writes iOS 16.0 into the app package; Expo's Swift code needs iOS 16.4.
   //    - nitro-ui-bundler does not resolve platform files (Module.ios.js, Module.native.js), where Expo
   //      packages keep their native bindings.
-  const cliVersion = installedVersion('nitro-ui-cli') ?? dependencies['nitro-ui-cli'].replace(/^[\^~]/, '')
-  // The bundler is a dependency of nitro-ui-cli, pinned to an exact version.
-  const bundlerVersion = installedManifest('nitro-ui-cli')?.dependencies?.['nitro-ui-bundler'] ?? cliVersion
+  // The version the app declares wins over the installed one: after a NitroUI upgrade, setup runs before
+  // `bun install` installs it.
+  const installedCli = installedManifest('nitro-ui-cli')
+  const cliVersion = (dependencies['nitro-ui-cli'] ?? manifest.devDependencies?.['nitro-ui-cli'])?.replace(/^[\^~]/, '') ?? installedCli?.version
+  if (cliVersion === undefined) fail('nitro-ui-cli is not in your dependencies: is this a NitroUI app?')
+  // nitro-ui-cli pins nitro-ui-bundler, in lockstep with its own version.
+  const bundlerVersion = (installedCli?.version === cliVersion ? installedCli?.dependencies?.['nitro-ui-bundler'] : undefined) ?? cliVersion
   const nitroPatches = [
     { name: 'nitro-ui-cli', version: cliVersion, why: 'app package targets iOS 16.4' },
     { name: 'nitro-ui-bundler', version: bundlerVersion, why: 'bundler resolves .ios.js / .android.js / .native.js files' },
   ]
   const patched: Record<string, string> = (manifest.patchedDependencies ??= {})
   for (const { name, version, why } of nitroPatches) {
+    // A patch for another version of the package is left over from before a NitroUI upgrade.
+    for (const key of Object.keys(patched).filter((key) => key.startsWith(`${name}@`) && key !== `${name}@${version}`)) {
+      rmSync(join(appRoot, patched[key]!), { force: true })
+      changes.push(`removed ${patched[key]} (${name} is now ${version})`)
+      delete patched[key]
+    }
     const patch = `${name}@${version}.patch`
     if (!existsSync(join(packageRoot, 'patches', patch))) {
       console.warn(`nitro-expo: no patch for ${name} ${version} (${why}). See the README.`)
@@ -165,10 +175,6 @@ function setup(source: string | undefined) {
 function installedManifest(name: string): Record<string, any> | undefined {
   const path = join(appRoot, 'node_modules', name, 'package.json')
   return existsSync(path) ? readJson(path) : undefined
-}
-
-function installedVersion(name: string): string | undefined {
-  return installedManifest(name)?.version
 }
 
 function raiseIOSDeploymentTarget(): string[] {

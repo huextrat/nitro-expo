@@ -58,7 +58,7 @@ NitroUI builds modules with Swift Package Manager. `nitro-expo link` generates t
 - **C++ interop everywhere.** Everything is built from source with C++ interop, as NitroUI modules are. Building
   `expo-modules-core` with library evolution instead crashes Swift 6.4.2 on `AsyncFunctionDefinition.swift`.
 - **iOS 16.4.** C++ reference types imported into Swift need the iOS 16.4 runtime, while `nitro-ui-cli` 0.2.0
-  hard-codes iOS 16 for the app package: `setup` applies a one-line patch (`patches/nitro-ui-cli@0.2.0.patch`)
+  hard-codes iOS 16 for the app package: `setup` applies a one-line patch (`patches/nitro-ui-cli@<version>.patch`)
   and raises the app's deployment target.
 - **Two packages, as upstream.** `expo-modules-jsi` is its own SwiftPM package (`expo/ExpoModulesJSI`), next to
   the core package: Swift scopes `@retroactive` conformances by package, and `expo-modules-core` 58.2 declares
@@ -153,7 +153,7 @@ React Native. `setup` installs three small packages under those names, as npm al
 
 NitroUI's bundler has no aliases, so plain Node resolution does the substitution. It does not resolve platform
 files either (`Module.ios.js`, `Module.native.js`), where some Expo packages keep their native bindings: `setup`
-patches it (`patches/nitro-ui-bundler@0.2.0.patch`) to try them first, as Metro does. The real `expo-modules-core`
+patches it (`patches/nitro-ui-bundler@<version>.patch`) to try them first, as Metro does. The real `expo-modules-core`
 is a dependency of `nitro-expo` under the alias `expo-modules-core-native`, for its native sources only.
 
 ## `setup` and `link`
@@ -183,9 +183,10 @@ is a dependency of `nitro-expo` under the alias `expo-modules-core-native`, for 
 | React Native stand-ins on Android | `shims/react` | Expo: an Android context for the v2 runtime that does not go through React Native |
 | `nitro-ui.cmake` | `android/` | Expo: a v2 `CMakeLists.txt` that accepts a host-provided `jsi` |
 
-## Known NitroUI 0.2 behaviors
+## Known NitroUI behaviors
 
-These come from NitroUI, not from nitro-expo, but show up when using it:
+These come from NitroUI, not from nitro-expo, but show up when using it (found with 0.2; 0.3 still needs both
+patches):
 
 - Android Release builds with R8 crash at launch without keep rules for NitroUI itself (see
   `example/android/app/proguard-rules.pro`).

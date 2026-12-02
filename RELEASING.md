@@ -67,11 +67,17 @@ then run `npm trust github <name> --repo huextrat/nitro-expo --file release.yml 
 before the next release (a trusted publisher that has not published within two days expires), set the same
 publishing access, and add it to the `fixed` group in `.changeset/config.json`.
 
+## Supporting a new NitroUI release
+
+Follow "Upgrade to a new NitroUI release" in [CONTRIBUTING.md](CONTRIBUTING.md), add a changeset that names the
+NitroUI version, and add it to the README's [Versions](README.md#versions) table, in the row of the release
+that will ship it.
+
 ## Supporting a new Expo SDK
 
 A new Expo SDK major is a minor release of nitro-expo while it is 0.x (a major one after 1.0): bump
 `expo-modules-core-native` in `packages/nitro-expo/package.json`, update `compatibility.json` (`expoSdk`,
 `expoModulesCore`, the module versions), follow "Upgrade to a new Expo release" in
-[CONTRIBUTING.md](CONTRIBUTING.md), and add a changeset that names the SDK. The weekly
-[Expo drift](.github/workflows/expo-drift.yml) workflow builds the example against the newest releases of the
-supported SDK and opens an issue when they break the layer.
+[CONTRIBUTING.md](CONTRIBUTING.md), add a changeset that names the SDK, and update the README's
+[Versions](README.md#versions) table. The weekly [Expo drift](.github/workflows/expo-drift.yml) workflow builds
+the example against the newest releases of the supported SDK and opens an issue when they break the layer.

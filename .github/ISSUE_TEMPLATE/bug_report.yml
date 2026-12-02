@@ -35,8 +35,8 @@ body:
       label: Versions
       description: nitro-expo, NitroUI, Xcode or Android Studio, and the simulator, emulator or device.
       placeholder: |
-        nitro-expo 0.1.0-beta.3
-        NitroUI 0.2.0
+        nitro-expo 0.2.0
+        NitroUI 0.3.0
         Xcode 27.2, iPhone 18 simulator (iOS 27.2)
     validations:
       required: true
