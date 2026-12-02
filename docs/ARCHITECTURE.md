@@ -63,6 +63,9 @@ NitroUI builds modules with Swift Package Manager. `nitro-expo link` generates t
 - **Two packages, as upstream.** `expo-modules-jsi` is its own SwiftPM package (`expo/ExpoModulesJSI`), next to
   the core package: Swift scopes `@retroactive` conformances by package, and `expo-modules-core` 58.2 declares
   some on `expo-modules-jsi` protocols.
+- **Third-party dependencies.** On Android, `link` adds the Maven dependencies a module declares. On iOS, a
+  module's CocoaPods dependencies (`s.dependency` in its podspec) are not added yet, so such a module is listed
+  as unsupported (expo-image-manipulator needs SDWebImageWebPCoder).
 - **UIKit imports.** CocoaPods would generate an umbrella header that imports UIKit; some Expo files rely on it,
   so module targets add `-import-module UIKit`.
 

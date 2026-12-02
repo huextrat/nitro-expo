@@ -82,7 +82,8 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
 3. `bunx nitro-expo link && bun run nitro-ui prepare`, then build. If the build fails, find the symptom in
    the table below and fix it **in the layer**, never in the module's sources.
 4. Add the module to `example/src/expoModules.ts`, with a few actions that call its API: the example's Expo
-   tab lists it, and its screen runs them. Run it on both platforms.
+   tab lists it, and its screen runs them. Mark the actions that open system UI `interactive`, and the ones
+   that exist on one platform with `platform`. Run it on both platforms.
 5. Record what you checked in `compatibility.json` (`version`, `checked`, `notes`), then regenerate the
    README table: `bun packages/nitro-expo/scripts/compat-table.ts`, and add a changeset (`bun changeset`).
 
@@ -106,7 +107,8 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
    `android/nitro-ui.cmake` still mirrors the `CMakeLists.txt` of Expo's C++ zip.
 2. `link`, `prepare`, build. Compiler errors list exactly the new symbols or files.
 3. Update `core-sources.json`, `umbrella.json` and the stubs; every addition keeps its reason.
-4. Run the example (and the benchmark if a hot path changed), then update `compatibility.json`.
+4. Run the example: in the Expo tab, "Run all checks" calls every non-interactive action of every module
+   available on the platform. Run the benchmark too if a hot path changed, then update `compatibility.json`.
 
 For reference, moving from expo-modules-core 58.0.26 to 58.0.30 took three adjustments, and moving to 58.2.0
 one: building expo-modules-jsi as a package of its own (`expo/ExpoModulesJSI`).

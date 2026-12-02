@@ -11,15 +11,28 @@
         "expo-application": "58.1.2",
         "expo-battery": "58.0.4",
         "expo-bench": "workspace:*",
+        "expo-brightness": "58.0.3",
+        "expo-cellular": "58.0.4",
         "expo-clipboard": "58.0.4",
         "expo-constants": "58.0.16",
         "expo-crypto": "58.0.9",
         "expo-device": "58.0.5",
+        "expo-document-picker": "58.0.5",
         "expo-haptics": "58.0.8",
         "expo-keep-awake": "58.0.4",
+        "expo-local-authentication": "58.0.3",
+        "expo-mail-composer": "58.0.4",
         "expo-modules-core": "link:../packages/expo-modules-core-shim",
+        "expo-network": "58.0.6",
+        "expo-print": "58.0.9",
+        "expo-screen-capture": "58.0.6",
+        "expo-secure-store": "58.0.3",
+        "expo-sensors": "58.0.5",
         "expo-sharing": "58.0.24",
+        "expo-sms": "58.0.3",
+        "expo-speech": "58.0.4",
         "expo-store-review": "58.0.3",
+        "expo-video-thumbnails": "58.0.3",
         "nitro-expo": "workspace:*",
         "nitro-ui-cli": "0.2.0",
         "nitro-ui-core": "0.2.0",
@@ -48,8 +61,12 @@
     "../packages/expo-modules-core-shim": {
       "name": "@nitro-expo/expo-modules-core",
       "version": "0.1.0",
+      "devDependencies": {
+        "@types/react": "19.3.0",
+      },
       "peerDependencies": {
         "nitro-ui-core": "*",
+        "react": "*",
       },
     },
     "../packages/expo-shim": {
@@ -404,6 +421,10 @@
 
     "expo-bench": ["expo-bench@workspace:../bench/expo-bench"],
 
+    "expo-brightness": ["expo-brightness@58.0.3", "", { "peerDependencies": { "expo": "*", "react-native": "*" } }, "sha512-IV9Qj92nSOumcNSEG+3SpxpdKE7RkyvurnDzcRWs0lGDX3c+mpRYCkORIZ3H9IoRmsEqQToZL622ZOXOf2izhQ=="],
+
+    "expo-cellular": ["expo-cellular@58.0.4", "", { "peerDependencies": { "expo": "*" } }, "sha512-VwrNA1BD0/4Zf9aMixi5gE487FcReYkBaqHF1fqOWGUcMYuMGAm6HfxHgvxQwMlIE7g0taLlhwXD8AOsubo46w=="],
+
     "expo-clipboard": ["expo-clipboard@58.0.4", "", { "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" } }, "sha512-b2eEJMwdWXLTrmrkg/otsmL2OV6s9D90tytSNBsY87UswrWf6JwxcB2OaWegyUWD9XnvtBVNeVK7lej0zZh+5A=="],
 
     "expo-constants": ["expo-constants@58.0.16", "", { "dependencies": { "@expo/env": "~2.6.0", "@expo/require-utils": "^58.0.6" }, "peerDependencies": { "expo": "*", "react-native": "*" } }, "sha512-sVETnE1ktBMclc2Ve3qNrHhOCCio75a9JdghnJYGbqblmKfrrfE+lO9K4g9kNtmslIBLTK9Dyty6PbubkXs3Yw=="],
@@ -412,9 +433,15 @@
 
     "expo-device": ["expo-device@58.0.5", "", { "dependencies": { "ua-parser-js": "^0.7.33" }, "peerDependencies": { "expo": "*" } }, "sha512-GNyaHPwoiI/z2SGR14R6d9J7hFSW2JabZieJtC3l6/LO2mJYVCbhEsQ7/1ljGBeTUnFFWHcFLccdaWEhOWtaQQ=="],
 
+    "expo-document-picker": ["expo-document-picker@58.0.5", "", { "peerDependencies": { "expo": "*" } }, "sha512-DHv8GhjDwu2BbDWhV2j52iaqwWsA9P7n5nAwreiKRGQSxv0wpF/C0Cqpqj1B72io8E2KXddwxxKPWVPlV/kgtA=="],
+
     "expo-haptics": ["expo-haptics@58.0.8", "", { "peerDependencies": { "expo": "*" } }, "sha512-hxW9LoJQhAJ4hRlGx0DZ10ncs2NFqC/0nfKSnGy1PcpH6e8dJ4/oJO9eOcAG/vFg8k5oonbZkWL7RK9G3729Tg=="],
 
     "expo-keep-awake": ["expo-keep-awake@58.0.4", "", { "peerDependencies": { "expo": "*", "react": "*" } }, "sha512-zXJJRBwMpWl2Q2Aj9rksMe1ncz6aphOPqYnG3rTkCFALZiM22xQCqpQqBloDcQ6g4RdGTy++lRnsDX7MWpK1qw=="],
+
+    "expo-local-authentication": ["expo-local-authentication@58.0.3", "", { "dependencies": { "invariant": "^2.2.4" }, "peerDependencies": { "expo": "*" } }, "sha512-noeEnLGIjzawKsNF1mdzx6hUTihaD89AsiWdZGhZFfktwFU9P0dCEn9ed3D3E8WmEGNoejWnNUfImEB3HwIznQ=="],
+
+    "expo-mail-composer": ["expo-mail-composer@58.0.4", "", { "peerDependencies": { "expo": "*" } }, "sha512-zR1CMazjlycBlXFM2qKxHtv0wF68a1p6q/vYhwf5zY6HvmGqCfiLODUki/GgRYnwTiGvdjUERRtrdkxp5LzIsg=="],
 
     "expo-modules-core": ["@nitro-expo/expo-modules-core@link:../packages/expo-modules-core-shim", {}],
 
@@ -424,9 +451,25 @@
 
     "expo-modules-macros": ["expo-modules-macros@0.33.0", "", { "optionalDependencies": { "@expo/modules-macros-linux-arm64": "0.33.0", "@expo/modules-macros-linux-x64": "0.33.0", "@expo/modules-macros-win32-arm64": "0.33.0", "@expo/modules-macros-win32-x64": "0.33.0" } }, "sha512-ddrT2jbYPYmiHmzcYOixRemFUUK9qQEb5pOBWgoFoW0gj3sGld1CZX0GwblUXeZMyEX65S9vc1bEhIAGVDRA9w=="],
 
+    "expo-network": ["expo-network@58.0.6", "", { "peerDependencies": { "expo": "*", "react": "*" } }, "sha512-4Kh1ogvxetDiR9IJwHUCYUoY7iQ4uvDQlcNWH33UqFgc4EVCOvijTh1P2ntdWza3aaskXnGzk510yyu7SRGVmQ=="],
+
+    "expo-print": ["expo-print@58.0.9", "", { "peerDependencies": { "expo": "*", "react-native": "*" } }, "sha512-LkjyzbbpTd9oaxZOIx7pIiZtPRZgp1FOG1B1akTs0i+2HfT5UNyVFNKgsfQKa/7Xo+Ec9+Pr73SLwRbYEtBL9Q=="],
+
+    "expo-screen-capture": ["expo-screen-capture@58.0.6", "", { "peerDependencies": { "expo": "*", "react": "*" } }, "sha512-mJLGEyoP0TiQjxL/+x0pmvx9/QXVzGa4vywVLeH2InEPUTGsqWm5AYW6fQghauch5RmafkMr6oyoxy8RZu/zoA=="],
+
+    "expo-secure-store": ["expo-secure-store@58.0.3", "", { "peerDependencies": { "expo": "*" } }, "sha512-RpubZfqJREEcwKbx3HFoWbtDd31t+yESMj7Ei5/mGQp5vViwUBzL4nUCZRLFyt+O690mT8We7dDtIUZeIk6LbQ=="],
+
+    "expo-sensors": ["expo-sensors@58.0.5", "", { "dependencies": { "invariant": "^2.2.4" }, "peerDependencies": { "expo": "*", "react-native": "*" } }, "sha512-oN+ooGlT6pRc0O6oS84p1GV2sBuYmaWSGhwSbIHZFg+VTZhPZAP4BRFnqPyiFGArNDb5baQKetLY/2Rq4K3bOw=="],
+
     "expo-sharing": ["expo-sharing@58.0.24", "", { "dependencies": { "@expo/config-plugins": "^58.0.14", "@expo/config-types": "^58.0.3", "@expo/plist": "^0.10.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" } }, "sha512-Wn4zdt+2l2uoKI7k/BZc3INnWdXjOg2ig4W2Sh6dd7PFpVI/e7dADjX/XpyjcDMqFyfPZKOObpEPsvqvV+41fQ=="],
 
+    "expo-sms": ["expo-sms@58.0.3", "", { "peerDependencies": { "expo": "*" } }, "sha512-Gx8/hvtGjZfdJ+m6eKSVzMAZ8OeVa87J7pYIS6e2Tb4gKKO919CLyo2y1bQXr2btB8TnKEwYP4o6XV5oqvTZ+g=="],
+
+    "expo-speech": ["expo-speech@58.0.4", "", { "peerDependencies": { "expo": "*" } }, "sha512-AOwi6VkWfLh4OVUlK1bpvMqTgXHVMqcb+sqBu+mHfiCp4DZpsdDC7JGJEterXz7jdF9qPFwqwrtIarA2EaDHuQ=="],
+
     "expo-store-review": ["expo-store-review@58.0.3", "", { "peerDependencies": { "expo": "*", "react-native": "*" } }, "sha512-gyWrg9nFL0N6Jl+FOj5Q0TJT17X6BkkIep3zQLRG/PHxqAul0vY3KCOXqIYBigCUg94hSFzQbvbaFP5Yhkq9Hg=="],
+
+    "expo-video-thumbnails": ["expo-video-thumbnails@58.0.3", "", { "peerDependencies": { "expo": "*" } }, "sha512-gYWxxEyrRyXQpiUOmiffnBmnfNrbpY0M4djNaLft1ue4k0r8OgC4bQgJhYv+Y+XNsyaoVIlNT3bd61pJqr9pDA=="],
 
     "fast-deep-equal": ["fast-deep-equal@3.1.3", "", {}, "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="],
 

@@ -109,6 +109,133 @@
         "ios": "App delegate hooks, permissions, task manager.",
         "android": "Legacy Android API, Firebase services."
       }
+    },
+    "expo-brightness": {
+      "version": "58.0.3",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "getBrightnessAsync, setBrightnessAsync, isAvailableAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-cellular": {
+      "version": "58.0.4",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "getCellularGenerationAsync, getCarrierNameAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-network": {
+      "version": "58.0.6",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "getNetworkStateAsync, getIpAddressAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-speech": {
+      "version": "58.0.4",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "speak, getAvailableVoicesAsync, isSpeakingAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-secure-store": {
+      "version": "58.0.3",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "setItemAsync, getItemAsync, deleteItemAsync, isAvailableAsync",
+      "notes": {
+        "ios": "The keychain needs a signed build: on the simulator, sign to run locally (`CODE_SIGN_IDENTITY=-`).",
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-local-authentication": {
+      "version": "58.0.3",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "hasHardwareAsync, isEnrolledAsync, supportedAuthenticationTypesAsync, authenticateAsync (Face ID)",
+      "notes": {
+        "ios": "Face ID needs `NSFaceIDUsageDescription` in Info.plist.",
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-document-picker": {
+      "version": "58.0.5",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "getDocumentAsync (picker shown, cancel resolves)",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-print": {
+      "version": "58.0.9",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "printToFileAsync, printAsync (print sheet)",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-video-thumbnails": {
+      "version": "58.0.3",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "getThumbnailAsync (remote video)",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-screen-capture": {
+      "version": "58.0.6",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "isAvailableAsync, preventScreenCaptureAsync, allowScreenCaptureAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-mail-composer": {
+      "version": "58.0.4",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "isAvailableAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-sms": {
+      "version": "58.0.3",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "isAvailableAsync",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-sensors": {
+      "version": "58.0.5",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "isAvailableAsync for every sensor",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-image-manipulator": {
+      "ios": "unsupported",
+      "android": "unsupported",
+      "notes": {
+        "ios": "Depends on SDWebImageWebPCoder, a CocoaPods dependency: nitro-expo does not add third-party iOS dependencies yet.",
+        "android": "Legacy Android API."
+      }
     }
   }
 }
