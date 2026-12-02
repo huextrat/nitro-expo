@@ -27,7 +27,8 @@ jobs:
       # README compatibility table in sync with compatibility.json.
       - run: bun run check
       - name: Changeset
-        if: github.event_name == 'pull_request'
+        # The version pull request (changeset-release/*) consumes the changesets, so it has none left.
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'changeset-release/')
         # A pull request that changes a published package says how, for the changelog (`bun changeset`).
         # Others (docs, CI, example app, dependency updates outside packages/) need none.
         run: |
