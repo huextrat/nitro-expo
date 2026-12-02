@@ -81,8 +81,8 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
    testing, or list it in the app's `"nitroExpo": { "include": [...] }` while you work.
 3. `bunx nitro-expo link && bun run nitro-ui prepare`, then build. If the build fails, find the symptom in
    the table below and fix it **in the layer**, never in the module's sources.
-4. Add a call to `checkModules()` in `example/src/ExpoDemo.tsx` that exercises the module, and run it on
-   both platforms.
+4. Add the module to `example/src/expoModules.ts`, with a few actions that call its API: the example's Expo
+   tab lists it, and its screen runs them. Run it on both platforms.
 5. Record what you checked in `compatibility.json` (`version`, `checked`, `notes`), then regenerate the
    README table: `bun packages/nitro-expo/scripts/compat-table.ts`, and add a changeset (`bun changeset`).
 

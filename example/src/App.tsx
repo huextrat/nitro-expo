@@ -9,7 +9,7 @@ import speedIcon from './assets/icons/speed.svg'
 import touchIcon from './assets/icons/touch.svg'
 import logo from './assets/logo.svg'
 import { BenchScreen } from './BenchScreen'
-import { ExpoDemoScreen } from './ExpoDemo'
+import { ExpoModulesTab } from './ExpoModulesScreen'
 
 const Tab = createBottomTabNavigator()
 // Android and iOS before 26 have no glass, so buttons get a plain background there.
@@ -55,7 +55,7 @@ export function App() {
     <NavigationContainer>
       <Tab.Navigator>
         <Tab.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: Platform.select({ ios: { sfSymbol: 'house' }, android: homeIcon }) }} />
-        <Tab.Screen name="Expo" component={ExpoDemoScreen} options={{ tabBarIcon: Platform.select({ ios: { sfSymbol: 'hand.tap' }, android: touchIcon }) }} />
+        <Tab.Screen name="Expo" component={ExpoModulesTab} options={{ tabBarIcon: Platform.select({ ios: { sfSymbol: 'hand.tap' }, android: touchIcon }) }} />
         <Tab.Screen name="Bench" component={BenchScreen} options={{ tabBarIcon: Platform.select({ ios: { sfSymbol: 'speedometer' }, android: speedIcon }) }} />
         <Tab.Screen name="Explore" component={ExploreScreen} options={{ tabBarIcon: Platform.select({ ios: { sfSymbol: 'safari' }, android: exploreIcon }) }} />
       </Tab.Navigator>
