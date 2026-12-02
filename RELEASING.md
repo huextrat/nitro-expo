@@ -43,6 +43,18 @@ up; `npm install nitro-expo@beta` does.
 Pre-release versions are cumulative: each merged version pull request publishes the next `-beta.N` with every
 changeset since the cycle started, and the stable release that ends the cycle gets one combined changelog entry.
 
+## One-time GitHub setup
+
+The Release workflow opens the version pull request with a small GitHub App, so CI runs on it like on any
+other pull request (GitHub does not run workflows on pull requests opened with `GITHUB_TOKEN`).
+
+1. Create a GitHub App (Settings → Developer settings → GitHub Apps → New GitHub App): homepage
+   `https://github.com/huextrat/nitro-expo`, webhook off, repository permissions **Contents: Read and write**
+   and **Pull requests: Read and write**, installable only on this account.
+2. Generate a private key, then install the App on this repository only.
+3. In the repository settings (Secrets and variables → Actions): variable `RELEASE_APP_CLIENT_ID` = the App's
+   Client ID, secret `RELEASE_APP_PRIVATE_KEY` = the content of the private key file.
+
 ## One-time npm setup
 
 Releases use npm **trusted publishing**: the Release workflow authenticates with GitHub's OIDC token, so no

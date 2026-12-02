@@ -11,8 +11,7 @@ on:
 concurrency: release
 
 permissions:
-  contents: write # version commits and tags
-  pull-requests: write # the "Version packages" pull request
+  contents: read # commits, tags and the version pull request use the release App's token
   id-token: write # npm trusted publishing: no npm token is stored in the repository
 
 jobs:
@@ -20,9 +19,18 @@ jobs:
     name: Version or publish
     runs-on: ubuntu-latest
     steps:
+      # The version pull request is opened by the repository's release GitHub App rather than with
+      # GITHUB_TOKEN: GitHub does not run CI automatically on pull requests created with GITHUB_TOKEN.
+      # The App can only write contents and pull requests, on this repository (RELEASING.md).
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
@@ -39,7 +47,7 @@ jobs:
           publish-script: bun run release
           pr-title: 'chore: version packages'
           commit-message: 'chore: version packages'
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token }}
         # No npm token: npm trusted publishing authenticates this workflow with its OIDC token and adds
         # provenance. Each package lists this repository and release.yml as its trusted publisher
         # (RELEASING.md).
