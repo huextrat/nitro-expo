@@ -8,7 +8,7 @@ affected version and the steps to reproduce.
 
 ## Supported versions
 
-Fixes go into the latest release only (currently the `0.1.0` betas).
+Fixes go into the latest release only.
 
 ## Scope
 

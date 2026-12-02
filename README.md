@@ -20,7 +20,7 @@ await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) // in a NitroUI app
 ```
 
 > [!NOTE]
-> **Beta.** Works on iOS and Android, in Debug and Release builds. Native views are not supported.
+> Works on iOS and Android, in Debug and Release builds. Native views are not supported.
 
 ## Highlights
 
