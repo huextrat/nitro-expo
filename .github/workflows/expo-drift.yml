@@ -15,7 +15,7 @@ permissions:
 jobs:
   build:
     name: ${{ matrix.platform }} with the latest Expo releases
-    runs-on: ${{ matrix.platform == 'ios' && 'macos-26' || 'ubuntu-latest' }}
+    runs-on: ${{ matrix.platform == 'ios' && 'xcode-27' || 'ubuntu-latest' }}
     timeout-minutes: 90
     strategy:
       fail-fast: false

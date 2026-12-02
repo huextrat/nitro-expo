@@ -65,7 +65,7 @@ jobs:
   ios:
     name: iOS (example app)
     needs: checks
-    runs-on: macos-26
+    runs-on: xcode-27 # GitHub's macOS image with Xcode 27 (macos-26 only has Xcode 26)
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
