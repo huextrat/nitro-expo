@@ -1,6 +1,72 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    ":semanticCommits"
+  ],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "timezone": "Europe/Paris",
+  "labels": [
+    "dependencies"
+  ],
+  "dependencyDashboard": true,
+  "ignorePaths": [
+    "**/node_modules/**",
+    "vendor/**",
+    "bench/expo-rn-app/**",
+    "bench/NitroUIBaseline/**"
+  ],
+  "packageRules": [
+    {
+      "description": "GitHub Actions: one weekly pull request.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Runtime versions in the workflows (JDK, Node, Bun) follow what NitroUI requires: JDK 17 for Gradle 8.13, for example. Change them by hand.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "enabled": false,
+      "matchDepNames": [
+        "java-jdk",
+        "node",
+        "bun"
+      ]
+    },
+    {
+      "description": "NitroUI moves as a whole (nitro-ui-*, nitro-core) and may need a new nitro-ui-cli patch and native project changes: open it from the Dependency Dashboard.",
+      "matchPackageNames": [
+        "nitro-core",
+        "nitro-ui-*",
+        "nitro-hermes",
+        "nitro-networking",
+        "react",
+        "@types/react",
+        "typescript"
+      ],
+      "groupName": "NitroUI",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Expo modules and expo-modules-core track one Expo SDK (packages/nitro-expo/compatibility.json). The weekly Expo drift workflow reports breaking releases; upgrade deliberately, from the Dependency Dashboard.",
+      "matchPackageNames": [
+        "expo-*"
+      ],
+      "groupName": "Expo SDK",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Gradle, the Android Gradle plugin and Kotlin come from the NitroUI template (Kotlin also selects the Expo Modules v2 compiler plugin build): upgrade them with NitroUI.",
+      "matchManagers": [
+        "gradle",
+        "gradle-wrapper"
+      ],
+      "enabled": false
+    }
   ]
 }
