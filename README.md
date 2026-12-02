@@ -157,10 +157,28 @@ missing. Load such modules only where they work, for example `await import('expo
 
 | | |
 |---|---|
-| NitroUI | 0.2 or 0.3, with Bun. After changing NitroUI's version, run `bun run nitro-ui prepare --clean` |
+| NitroUI | 0.2 or 0.3 (see [Versions](#versions)), with Bun |
 | Expo modules | SDK 58 releases |
 | iOS | 16.4 or later (set by `setup`), Xcode 27 |
 | Android | JDK 17 and NDK 29.0.14206865, as NitroUI requires |
+
+### Versions
+
+Which NitroUI and Expo releases each nitro-expo release works with. `setup` patches NitroUI for its exact
+version, so a NitroUI version that is not listed needs a newer nitro-expo.
+
+| nitro-expo | NitroUI | Expo SDK | expo-modules-core |
+|---|---|---|---|
+| 0.2 | 0.2, 0.3 | 58 | 58.2.0 |
+| 0.1 | 0.2 | 58 | 58.2.0 |
+
+### Upgrading NitroUI
+
+1. Move the `nitro-ui-*` packages to the new version, as NitroUI's own upgrade steps say
+   (`bun run nitro-ui upgrade`).
+2. Run `bunx nitro-expo@latest setup` again: it replaces the NitroUI patches with the ones for the new version.
+3. Run `bun install`, then `bun run nitro-ui prepare --clean` (the native build state of the previous version
+   breaks the Android build), and build.
 
 ## How it works
 
