@@ -1,5 +1,15 @@
 # @nitro-expo/expo-modules-core
 
+## 0.1.0-beta.2
+
+### Minor Changes
+
+- [#11](https://github.com/huextrat/nitro-expo/pull/11) [`79cacb9`](https://github.com/huextrat/nitro-expo/commit/79cacb951727692503d5fba5f00068c2712a5c95) Thanks [@huextrat](https://github.com/huextrat)! - Expo SDK 58 up to expo-modules-core 58.2.0: expo-modules-jsi is now built as a Swift package of its own, as upstream, which 58.2.0 needs on iOS. expo-constants and expo-sharing now work on iOS; `@nitro-expo/react-native` adds `AppState` and `NativeModules` for them, and `compatibility.json` can leave a module's iOS folders out (`iosExclude`). expo-store-review is listed as unsupported: NitroUI's bundler does not resolve its `.native.js` file.
+
+### Patch Changes
+
+- [#7](https://github.com/huextrat/nitro-expo/pull/7) [`3022386`](https://github.com/huextrat/nitro-expo/commit/30223860b31008ea74b2509b1723f2c07bc383f3) Thanks [@huextrat](https://github.com/huextrat)! - Install command on the npm package pages: `bunx nitro-expo setup`. Until the first stable release, the newest beta is published under the `latest` tag.
+
 ## 0.1.0-beta.1
 
 ### Patch Changes
