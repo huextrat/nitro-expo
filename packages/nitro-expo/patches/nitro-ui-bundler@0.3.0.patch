@@ -1,0 +1,57 @@
+diff --git a/src/buildOptions.ts b/src/buildOptions.ts
+index bf080497053b659939b81575e580ec4c22058cc1..3988e2b2647a14f6bf4455a0dd4a0e1bf46c8409 100644
+--- a/src/buildOptions.ts
++++ b/src/buildOptions.ts
+@@ -3,6 +3,7 @@ import type { BundleOptions } from './bundle'
+ import { inlinePlatform } from './inlinePlatform'
+ import { nativeAssets } from './nativeAssets'
+ import { optimizeNitroReexports } from './optimizeNitroReexports'
++import { platformExtensions } from './platformExtensions'
+ import { reactCompiler } from './reactCompiler'
+ import { removeRuntimeImports } from './removeRuntimeImports'
+ 
+@@ -17,6 +18,7 @@ export function buildOptions(entry: string, options: BundleOptions): InputOption
+     platform: 'neutral',
+     resolve: {
+       mainFields: ['module', 'main'],
++      extensions: platformExtensions(options.platform),
+     },
+     transform: {
+       // Selects React's development or production build.
+diff --git a/src/dev.ts b/src/dev.ts
+index 7628312c03e7dc44cde53bda8f23678b2960ab02..c716d8ac06d44d328f7cdac748107fb68bd86406 100644
+--- a/src/dev.ts
++++ b/src/dev.ts
+@@ -4,6 +4,7 @@ import { dev, type DevEngine } from 'rolldown/experimental'
+ import launchEditor from 'launch-editor'
+ import { bundleDevClient } from './bundle'
+ import { inlinePlatform, type BundlePlatform } from './inlinePlatform'
++import { platformExtensions } from './platformExtensions'
+ import { nativeAssets, type DevServerAssets } from './nativeAssets'
+ import { optimizeNitroReexports } from './optimizeNitroReexports'
+ import { reactCompiler } from './reactCompiler'
+@@ -69,6 +70,7 @@ const startEngine = async (platform: BundlePlatform, bundle: BundleState) => {
+     platform: 'neutral',
+     resolve: {
+       mainFields: ['module', 'main'],
++      extensions: platformExtensions(platform),
+     },
+     onLog(level, log, handler) {
+       // Rolldown would otherwise turn it into a missing global at runtime.
+diff --git a/src/platformExtensions.ts b/src/platformExtensions.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1de51aab8530ffa38590f9a4342b50ef57788fbd
+--- /dev/null
++++ b/src/platformExtensions.ts
+@@ -0,0 +1,11 @@
++import type { BundlePlatform } from './inlinePlatform'
++
++// Added by nitro-expo: resolves platform files like Metro does, so `./Module` finds `Module.ios.js` (or
++// `Module.android.js`), then `Module.native.js`, before `Module.js`. Expo packages keep their native
++// bindings in such files and use the plain file for web. The default list is Rolldown's.
++export function platformExtensions(platform: BundlePlatform | undefined): string[] {
++  const defaults = ['.tsx', '.ts', '.jsx', '.js', '.json']
++  const code = ['.tsx', '.ts', '.jsx', '.js']
++  const platforms = platform === undefined ? ['native'] : [platform, 'native']
++  return [...platforms.flatMap((name) => code.map((extension) => `.${name}${extension}`)), ...defaults]
++}

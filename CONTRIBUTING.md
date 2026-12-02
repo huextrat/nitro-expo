@@ -113,6 +113,17 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
 For reference, moving from expo-modules-core 58.0.26 to 58.0.30 took three adjustments, and moving to 58.2.0
 one: building expo-modules-jsi as a package of its own (`expo/ExpoModulesJSI`).
 
+## Upgrade to a new NitroUI release
+
+1. Bump the `nitro-ui-*` packages in `example/package.json` and run `bun run nitro-ui upgrade --json` in
+   `example/` for native migrations.
+2. Port the two patches: run `bun patch nitro-ui-cli@<version>` and `bun patch nitro-ui-bundler@<version>`
+   in `example/`, make the same changes as in the previous version's patches, commit them with
+   `bun patch --commit`, and copy the new files to `packages/nitro-expo/patches/` (keep the old ones for apps
+   still on the previous version). If NitroUI fixed what a patch works around, drop it instead.
+3. `bun run nitro-ui prepare --clean` (stale native build state fails the Android build), build both
+   platforms and run "Run all checks" in the example's Expo tab.
+
 ## Before opening a pull request
 
 - `bun run check` (from the repository root): the README compatibility table matches `compatibility.json`.

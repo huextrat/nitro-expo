@@ -8,7 +8,7 @@ Same imports, same APIs, unchanged module code, on iOS and Android.
 [![npm](https://img.shields.io/npm/v/nitro-expo?label=npm&color=cb3837)](https://www.npmjs.com/package/nitro-expo)
 [![CI](https://github.com/huextrat/nitro-expo/actions/workflows/ci.yml/badge.svg)](https://github.com/huextrat/nitro-expo/actions/workflows/ci.yml)
 [![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020)](#compatibility)
-[![NitroUI](https://img.shields.io/badge/NitroUI-0.2-ff5a1f)](https://nitro-ui.com)
+[![NitroUI](https://img.shields.io/badge/NitroUI-0.2%20%7C%200.3-ff5a1f)](https://nitro-ui.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>
@@ -125,7 +125,7 @@ It only adds what is missing, prints every change, and stops if your app depends
 | Adds `nitro-expo`, and three small packages under the names `expo`, `expo-modules-core` and `react-native` | Expo module packages import those names; in a NitroUI app they resolve to stand-ins backed by NitroUI |
 | `postinstall`: `nitro-expo link && nitro-ui prepare` | Prepares the native build from your Expo modules before NitroUI's own step |
 | `bunfig.toml`: `[install] peer = false` | Expo packages list React Native as a peer dependency; it must never be installed |
-| iOS deployment target 16.4, plus a one-line patch of `nitro-ui-cli` | Expo's Swift code needs iOS 16.4; NitroUI 0.2 generates its app package for iOS 16.0 |
+| iOS deployment target 16.4, plus a one-line patch of `nitro-ui-cli` | Expo's Swift code needs iOS 16.4; NitroUI generates its app package for iOS 16.0 |
 | A small patch of `nitro-ui-bundler` | Resolves platform files (`Module.ios.js`, `Module.native.js`) as Metro does: some Expo packages keep their native bindings there |
 | `import 'nitro-expo/install'` as the first line of `src/index.tsx` | Starts Expo's runtime before any Expo module loads |
 
@@ -157,7 +157,7 @@ missing. Load such modules only where they work, for example `await import('expo
 
 | | |
 |---|---|
-| NitroUI | 0.2, with Bun |
+| NitroUI | 0.2 or 0.3, with Bun. After changing NitroUI's version, run `bun run nitro-ui prepare --clean` |
 | Expo modules | SDK 58 releases |
 | iOS | 16.4 or later (set by `setup`), Xcode 27 |
 | Android | JDK 17 and NDK 29.0.14206865, as NitroUI requires |
@@ -211,7 +211,7 @@ fast as Nitro.
 - Android supports only modules published with Expo Modules v2 (see the table).
 - Modules that need a third-party CocoaPods dependency (expo-image-manipulator) or compile their own C/C++
   (expo-sqlite) are not built yet.
-- NitroUI 0.2 itself needs R8 keep rules for minified Android release builds (see
+- NitroUI itself needs R8 keep rules for minified Android release builds (see
   [example/android/app/proguard-rules.pro](example/android/app/proguard-rules.pro)); nitro-expo ships its own.
 
 ## Repository
