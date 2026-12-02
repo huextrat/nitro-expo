@@ -44,21 +44,21 @@
     },
     "../packages/expo-modules-core-shim": {
       "name": "@nitro-expo/expo-modules-core",
-      "version": "0.0.0",
+      "version": "0.1.0-beta.0",
       "peerDependencies": {
         "nitro-ui-core": "*",
       },
     },
     "../packages/expo-shim": {
       "name": "@nitro-expo/expo",
-      "version": "0.0.0",
+      "version": "0.1.0-beta.0",
       "peerDependencies": {
         "expo-modules-core": "*",
       },
     },
     "../packages/nitro-expo": {
       "name": "nitro-expo",
-      "version": "0.0.0",
+      "version": "0.1.0-beta.0",
       "bin": {
         "nitro-expo": "./cli/index.ts",
       },
@@ -69,7 +69,7 @@
     },
     "../packages/react-native-shim": {
       "name": "@nitro-expo/react-native",
-      "version": "0.0.0",
+      "version": "0.1.0-beta.0",
       "peerDependencies": {
         "nitro-ui-core": "*",
       },
