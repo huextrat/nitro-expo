@@ -13,10 +13,18 @@
 	<array>
 		<string>_nitroui._tcp</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>The example app checks expo-image-picker.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>The example app checks expo-local-authentication.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Find NitroUI dev servers on your network.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The example app checks expo-image-picker video capture.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>The example app checks expo-image-picker.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>The example app checks expo-tracking-transparency.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

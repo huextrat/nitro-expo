@@ -236,6 +236,43 @@
         "ios": "Depends on SDWebImageWebPCoder, a CocoaPods dependency: nitro-expo does not add third-party iOS dependencies yet.",
         "android": "Legacy Android API."
       }
+    },
+    "expo-web-browser": {
+      "version": "58.1.0",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "openBrowserAsync (browser view, dismissal resolves cancel)",
+      "notes": {
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-image-picker": {
+      "version": "58.0.10",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "getMediaLibraryPermissionsAsync, getCameraPermissionsAsync, launchImageLibraryAsync (picked image returned)",
+      "notes": {
+        "ios": "Needs `NSPhotoLibraryUsageDescription`, and `NSCameraUsageDescription` / `NSMicrophoneUsageDescription` for the camera, in Info.plist.",
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-tracking-transparency": {
+      "version": "58.1.0",
+      "ios": "supported",
+      "android": "unsupported",
+      "checked": "isAvailable, getTrackingPermissionsAsync, requestTrackingPermissionsAsync (system prompt)",
+      "notes": {
+        "ios": "Needs `NSUserTrackingUsageDescription` in Info.plist.",
+        "android": "Legacy Android API."
+      }
+    },
+    "expo-sqlite": {
+      "ios": "unsupported",
+      "android": "unsupported",
+      "notes": {
+        "ios": "Compiles its own SQLite (C sources, build flags from its podspec), and its JS imports expo-asset: neither is supported yet.",
+        "android": "Expo Modules v2, but builds its own native library with CMake, which nitro-expo does not run for modules yet; its JS imports expo-asset."
+      }
     }
   }
 }

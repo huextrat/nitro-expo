@@ -18,7 +18,8 @@
   },
   "description": "Stand-in for `react-native` in NitroUI apps, installed under the name `react-native` by `nitro-expo setup`, for Expo module packages whose JS imports a few React Native helpers. Exports only what supported modules use; anything else fails at bundle time, on purpose.",
   "peerDependencies": {
-    "nitro-ui-core": "*"
+    "nitro-ui-core": "*",
+    "nitro-ui-renderer": "*"
   },
   "homepage": "https://github.com/huextrat/nitro-expo#readme",
   "bugs": "https://github.com/huextrat/nitro-expo/issues"
