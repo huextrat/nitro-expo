@@ -18,8 +18,12 @@
   },
   "description": "Stand-in for the JS side of `expo-modules-core` in NitroUI apps, installed under the name `expo-modules-core` by `nitro-expo setup`: the public API Expo module packages import, backed by `globalThis.expo` (installed natively by nitro-expo).",
   "peerDependencies": {
-    "nitro-ui-core": "*"
+    "nitro-ui-core": "*",
+    "react": "*"
   },
   "homepage": "https://github.com/huextrat/nitro-expo#readme",
-  "bugs": "https://github.com/huextrat/nitro-expo/issues"
+  "bugs": "https://github.com/huextrat/nitro-expo/issues",
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
 }

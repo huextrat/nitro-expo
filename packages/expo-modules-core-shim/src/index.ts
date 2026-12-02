@@ -65,6 +65,19 @@ export enum PermissionStatus {
   DENIED = 'denied',
 }
 
+// Same shapes as expo-modules-core's PermissionsInterface.ts.
+export type PermissionExpiration = 'never' | number
+
+export type PermissionResponse = {
+  status: PermissionStatus
+  expires: PermissionExpiration
+  granted: boolean
+  canAskAgain: boolean
+}
+
+// Used by: expo-brightness, expo-cellular, expo-screen-capture (`usePermissions` hooks).
+export { createPermissionHook, type PermissionHookOptions } from './PermissionsHook'
+
 // Classes defined natively by expo-modules-core's CoreModule on `globalThis.expo`.
 export const EventEmitter = expoGlobal()?.EventEmitter as any
 export const NativeModule = expoGlobal()?.NativeModule as any

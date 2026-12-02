@@ -3,7 +3,7 @@ import { Performance, Platform } from 'nitro-ui-core'
 import { createStackNavigator, useNavigation, useRoute } from 'nitro-ui-navigation'
 import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, View, useColorScheme } from 'nitro-ui-renderer'
 import { Application } from 'nitro-ui-renderer/hybrids'
-import { demos, isAvailable, registeredNativeModules, type ExpoModuleDemo, type ModuleAction } from './expoModules'
+import { actionsFor, demos, isAvailable, registeredNativeModules, type ExpoModuleDemo, type ModuleAction } from './expoModules'
 
 const Stack = createStackNavigator()
 const clock = new Performance()
@@ -108,12 +108,53 @@ function ModuleListScreen() {
       <SectionTitle>RUNTIME</SectionTitle>
       <View style={{ cornerRadius: 14, background: palette.card }} layout={{ paddingVertical: 12, paddingHorizontal: 16 }}>
         <Text fontSize={14} color={palette.secondary}>{`Native modules: ${registeredNativeModules().join(', ') || 'none'}`}</Text>
+        <CheckAll />
         {/* Same call as the dev server's `r` key: recreates the JS runtime, to test that Expo re-attaches. */}
         <Tappable onPress={() => Application.reloadRuntime()} layout={{ marginTop: 12 }}>
           <Text fontSize={17} color={palette.tint}>Reload JS runtime</Text>
         </Tappable>
       </View>
     </Screen>
+  )
+}
+
+// Runs every action that opens no system UI, for every module available on this platform, one after the
+// other, and logs each result: a quick check after an Expo or NitroUI upgrade.
+async function runAllChecks(): Promise<{ passed: number; failures: string[] }> {
+  let passed = 0
+  const failures: string[] = []
+  for (const demo of demos.filter(isAvailable)) {
+    for (const action of actionsFor(demo).filter((candidate) => !candidate.interactive)) {
+      try {
+        const value = await action.run()
+        console.log(`[nitro-expo check] ${demo.id} ${action.label} -> ${JSON.stringify(value)}`)
+        passed += 1
+      } catch (error) {
+        console.error(`[nitro-expo check] ${demo.id} ${action.label} FAILED`, error)
+        failures.push(`${demo.id} ${action.label}: ${(error as Error).message}`)
+      }
+    }
+  }
+  return { passed, failures }
+}
+
+function CheckAll() {
+  const palette = usePalette()
+  const [summary, setSummary] = useState<{ text: string; failures: string[] } | null>(null)
+  const run = () => {
+    setSummary({ text: 'running…', failures: [] })
+    runAllChecks().then(({ passed, failures }) => setSummary({ text: `${passed} passed, ${failures.length} failed`, failures }))
+  }
+  return (
+    <View layout={{ marginTop: 12 }}>
+      <Tappable onPress={run}>
+        <Text fontSize={17} color={palette.tint}>Run all checks</Text>
+      </Tappable>
+      {summary ? <Text fontSize={14} color={summary.failures.length ? palette.error : palette.available} layout={{ marginTop: 4 }}>{summary.text}</Text> : null}
+      {summary?.failures.map((failure) => (
+        <Text key={failure} fontSize={13} color={palette.error} numberOfLines={3} layout={{ marginTop: 4 }}>{failure}</Text>
+      ))}
+    </View>
   )
 }
 
@@ -182,7 +223,7 @@ function ModuleScreen() {
       {available ? (
         <>
           <SectionTitle>ACTIONS</SectionTitle>
-          {demo.actions.map((action) => <ActionRow key={action.label} action={action} />)}
+          {actionsFor(demo).map((action) => <ActionRow key={action.label} action={action} />)}
           {demo.id === 'expo-clipboard' ? <ClipboardEvents /> : null}
         </>
       ) : (

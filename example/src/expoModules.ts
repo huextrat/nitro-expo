@@ -2,9 +2,15 @@
 // `globalThis.expo.modules` before its package is imported: on Android, nitro-expo only builds Expo
 // Modules v2, so some modules exist on one platform only (see compatibility.json).
 
+import { Platform } from 'nitro-ui-core'
+
 export type ModuleAction = {
   label: string
   run: () => Promise<unknown>
+  /** Opens system UI (a sheet, a picker, Face ID): left out of "Run all checks". */
+  interactive?: boolean
+  /** The only platform the API exists on. */
+  platform?: 'ios' | 'android'
 }
 
 export type ExpoModuleDemo = {
@@ -21,6 +27,10 @@ const expoModules = () => (globalThis as { expo?: { modules?: Record<string, unk
 export const isAvailable = (demo: ExpoModuleDemo) => expoModules()?.[demo.nativeName] != null
 
 export const registeredNativeModules = () => Object.keys(expoModules() ?? {}).sort()
+
+/** The module's actions that exist on this platform. */
+export const actionsFor = (demo: ExpoModuleDemo) =>
+  demo.actions.filter((action) => action.platform === undefined || action.platform === Platform.OS)
 
 export const demos: ExpoModuleDemo[] = [
   {
@@ -40,7 +50,7 @@ export const demos: ExpoModuleDemo[] = [
     actions: [
       { label: 'applicationId and versions', run: async () => { const Application = await import('expo-application'); return `${Application.applicationId} ${Application.nativeApplicationVersion} (build ${Application.nativeBuildVersion})` } },
       // On iOS this goes through the module's Objective-C half (EXProvisioningProfile).
-      { label: 'getIosApplicationReleaseTypeAsync()', run: async () => (await import('expo-application')).getIosApplicationReleaseTypeAsync() },
+      { label: 'getIosApplicationReleaseTypeAsync()', run: async () => (await import('expo-application')).getIosApplicationReleaseTypeAsync(), platform: 'ios' },
     ],
   },
   {
@@ -107,7 +117,7 @@ export const demos: ExpoModuleDemo[] = [
     actions: [
       { label: 'isAvailableAsync()', run: async () => (await import('expo-store-review')).isAvailableAsync() },
       { label: 'hasAction()', run: async () => (await import('expo-store-review')).hasAction() },
-      { label: 'requestReview()', run: async () => (await import('expo-store-review')).requestReview() },
+      { label: 'requestReview()', run: async () => (await import('expo-store-review')).requestReview(), interactive: true },
     ],
   },
   {
@@ -116,7 +126,151 @@ export const demos: ExpoModuleDemo[] = [
     summary: 'Opens the system share sheet.',
     actions: [
       { label: 'isAvailableAsync()', run: async () => (await import('expo-sharing')).isAvailableAsync() },
-      { label: 'shareAsync(link)', run: async () => (await import('expo-sharing')).shareAsync('https://expo.dev') },
+      { label: 'shareAsync(link)', run: async () => (await import('expo-sharing')).shareAsync('https://expo.dev'), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-brightness',
+    nativeName: 'ExpoBrightness',
+    summary: 'Screen brightness of the app and of the system.',
+    actions: [
+      { label: 'getBrightnessAsync()', run: async () => (await import('expo-brightness')).getBrightnessAsync() },
+      { label: 'setBrightnessAsync(0.6)', run: async () => (await import('expo-brightness')).setBrightnessAsync(0.6) },
+      { label: 'isAvailableAsync()', run: async () => (await import('expo-brightness')).isAvailableAsync() },
+    ],
+  },
+  {
+    id: 'expo-cellular',
+    nativeName: 'ExpoCellular',
+    summary: 'Cellular generation and carrier. The simulator has no carrier.',
+    actions: [
+      { label: 'getCellularGenerationAsync()', run: async () => (await import('expo-cellular')).getCellularGenerationAsync() },
+      { label: 'getCarrierNameAsync()', run: async () => (await import('expo-cellular')).getCarrierNameAsync() },
+    ],
+  },
+  {
+    id: 'expo-network',
+    nativeName: 'ExpoNetwork',
+    summary: 'Network state and IP address.',
+    actions: [
+      { label: 'getNetworkStateAsync()', run: async () => (await import('expo-network')).getNetworkStateAsync() },
+      { label: 'getIpAddressAsync()', run: async () => (await import('expo-network')).getIpAddressAsync() },
+    ],
+  },
+  {
+    id: 'expo-speech',
+    nativeName: 'ExpoSpeech',
+    summary: 'Text to speech.',
+    actions: [
+      { label: 'speak("Hello from NitroUI")', run: async () => (await import('expo-speech')).speak('Hello from NitroUI') },
+      { label: 'getAvailableVoicesAsync()', run: async () => `${(await (await import('expo-speech')).getAvailableVoicesAsync()).length} voices` },
+      { label: 'isSpeakingAsync()', run: async () => (await import('expo-speech')).isSpeakingAsync() },
+    ],
+  },
+  {
+    id: 'expo-secure-store',
+    nativeName: 'ExpoSecureStore',
+    summary: 'Encrypted key-value storage in the keychain.',
+    actions: [
+      {
+        label: 'setItemAsync, getItemAsync, deleteItemAsync',
+        run: async () => {
+          const SecureStore = await import('expo-secure-store')
+          const value = `secret-${Date.now()}`
+          await SecureStore.setItemAsync('nitro-expo-demo', value)
+          const read = await SecureStore.getItemAsync('nitro-expo-demo')
+          await SecureStore.deleteItemAsync('nitro-expo-demo')
+          return `${read === value ? 'read back' : 'MISMATCH'}, then deleted: ${await SecureStore.getItemAsync('nitro-expo-demo')}`
+        },
+      },
+      { label: 'isAvailableAsync()', run: async () => (await import('expo-secure-store')).isAvailableAsync() },
+    ],
+  },
+  {
+    id: 'expo-local-authentication',
+    nativeName: 'ExpoLocalAuthentication',
+    summary: 'Face ID, Touch ID or the device passcode.',
+    actions: [
+      { label: 'hasHardwareAsync()', run: async () => (await import('expo-local-authentication')).hasHardwareAsync() },
+      { label: 'isEnrolledAsync()', run: async () => (await import('expo-local-authentication')).isEnrolledAsync() },
+      { label: 'supportedAuthenticationTypesAsync()', run: async () => (await import('expo-local-authentication')).supportedAuthenticationTypesAsync() },
+      { label: 'authenticateAsync()', run: async () => (await import('expo-local-authentication')).authenticateAsync({ promptMessage: 'nitro-expo demo' }), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-document-picker',
+    nativeName: 'ExpoDocumentPicker',
+    summary: 'Picks a file with the system document picker.',
+    actions: [
+      { label: 'getDocumentAsync()', run: async () => (await import('expo-document-picker')).getDocumentAsync(), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-print',
+    nativeName: 'ExpoPrint',
+    summary: 'Prints, or renders HTML to a PDF file.',
+    actions: [
+      { label: 'printToFileAsync(html)', run: async () => (await (await import('expo-print')).printToFileAsync({ html: '<h1>Hello from NitroUI</h1>' })).uri.split('/').pop() },
+      { label: 'printAsync(html)', run: async () => (await import('expo-print')).printAsync({ html: '<h1>Hello from NitroUI</h1>' }), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-video-thumbnails',
+    nativeName: 'ExpoVideoThumbnails',
+    summary: 'Extracts an image from a video.',
+    actions: [
+      {
+        label: 'getThumbnailAsync(remote video)',
+        run: async () => {
+          const { getThumbnailAsync } = await import('expo-video-thumbnails')
+          const result = await getThumbnailAsync('https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4', { time: 1000 })
+          return `${result.width}x${result.height}`
+        },
+      },
+    ],
+  },
+  {
+    id: 'expo-screen-capture',
+    nativeName: 'ExpoScreenCapture',
+    summary: 'Prevents screenshots and screen recording, and reports screenshots.',
+    actions: [
+      { label: 'isAvailableAsync()', run: async () => (await import('expo-screen-capture')).isAvailableAsync() },
+      { label: 'preventScreenCaptureAsync()', run: async () => (await import('expo-screen-capture')).preventScreenCaptureAsync() },
+      { label: 'allowScreenCaptureAsync()', run: async () => (await import('expo-screen-capture')).allowScreenCaptureAsync() },
+    ],
+  },
+  {
+    id: 'expo-mail-composer',
+    nativeName: 'ExpoMailComposer',
+    summary: 'Opens the system mail composer. The simulator has no Mail account.',
+    actions: [
+      { label: 'isAvailableAsync()', run: async () => (await import('expo-mail-composer')).isAvailableAsync() },
+      { label: 'composeAsync()', run: async () => (await import('expo-mail-composer')).composeAsync({ subject: 'Hello from NitroUI' }), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-sms',
+    nativeName: 'ExpoSMS',
+    summary: 'Opens the system SMS composer. The simulator cannot send SMS.',
+    actions: [
+      { label: 'isAvailableAsync()', run: async () => (await import('expo-sms')).isAvailableAsync() },
+      { label: 'sendSMSAsync()', run: async () => (await import('expo-sms')).sendSMSAsync([], 'Hello from NitroUI'), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-sensors',
+    nativeName: 'ExponentAccelerometer',
+    summary: 'Accelerometer, gyroscope, magnetometer, barometer, device motion and pedometer. The simulator has no sensors.',
+    actions: [
+      {
+        label: 'isAvailableAsync() for each sensor',
+        run: async () => {
+          const Sensors = await import('expo-sensors')
+          const sensors = { Accelerometer: Sensors.Accelerometer, Gyroscope: Sensors.Gyroscope, Magnetometer: Sensors.Magnetometer, Barometer: Sensors.Barometer, DeviceMotion: Sensors.DeviceMotion, Pedometer: Sensors.Pedometer }
+          const entries = await Promise.all(Object.entries(sensors).map(async ([name, sensor]) => `${name} ${await sensor.isAvailableAsync()}`))
+          return entries.join(', ')
+        },
+      },
     ],
   },
 ]
