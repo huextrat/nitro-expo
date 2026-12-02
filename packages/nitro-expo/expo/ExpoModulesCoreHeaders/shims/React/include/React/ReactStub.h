@@ -1,5 +1,6 @@
 #import <React/RCTUIKit.h>
 #import <React/RCTLog.h>
+#import <React/RCTUtils.h>
 #import <React/RCTBridge.h>
 #import <React/RCTBridgeModule.h>
 #import <React/RCTHostStub.h>

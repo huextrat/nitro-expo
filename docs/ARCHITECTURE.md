@@ -63,9 +63,10 @@ NitroUI builds modules with Swift Package Manager. `nitro-expo link` generates t
 - **Two packages, as upstream.** `expo-modules-jsi` is its own SwiftPM package (`expo/ExpoModulesJSI`), next to
   the core package: Swift scopes `@retroactive` conformances by package, and `expo-modules-core` 58.2 declares
   some on `expo-modules-jsi` protocols.
-- **Third-party dependencies.** On Android, `link` adds the Maven dependencies a module declares. On iOS, a
-  module's CocoaPods dependencies (`s.dependency` in its podspec) are not added yet, so such a module is listed
-  as unsupported (expo-image-manipulator needs SDWebImageWebPCoder).
+- **Third-party dependencies and native code of its own.** On Android, `link` adds the Maven dependencies a
+  module declares. Not supported yet, so such a module is listed as unsupported: CocoaPods dependencies on iOS
+  (`s.dependency` in a podspec: expo-image-manipulator needs SDWebImageWebPCoder), and modules that compile
+  their own C or C++ with their own build flags or CMake (expo-sqlite).
 - **UIKit imports.** CocoaPods would generate an umbrella header that imports UIKit; some Expo files rely on it,
   so module targets add `-import-module UIKit`.
 
@@ -146,8 +147,9 @@ React Native. `setup` installs three small packages under those names, as npm al
   `NativeModule`, `CodedError`...), backed by `globalThis.expo`;
 - `@nitro-expo/expo`: re-exports the previous one;
 - `@nitro-expo/react-native`: only what supported modules import: `Platform` and `Linking` (from
-  `nitro-ui-core`), an `AppState` that is always active and an empty `NativeModules`. Anything
-  else fails at bundle time, on purpose.
+  `nitro-ui-core`; NitroUI reports no incoming URLs), `processColor` (React Native's 0xAARRGGBB numbers, which
+  Expo's native color conversion reads), an `AppState` that is always active and an empty `NativeModules`.
+  Anything else fails at bundle time, on purpose.
 
 NitroUI's bundler has no aliases, so plain Node resolution does the substitution. It does not resolve platform
 files either (`Module.ios.js`, `Module.native.js`), where some Expo packages keep their native bindings: `setup`

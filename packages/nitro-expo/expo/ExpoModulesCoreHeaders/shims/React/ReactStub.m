@@ -3,6 +3,16 @@
 
 NSString *const RCTBridgeWillReloadNotification = @"RCTBridgeWillReloadNotification";
 
+NSError *RCTErrorWithMessage(NSString *message)
+{
+  return [NSError errorWithDomain:@"RCTErrorDomain" code:0 userInfo:@{NSLocalizedDescriptionKey: message}];
+}
+
+void RCTFatal(NSError *error)
+{
+  [NSException raise:@"RCTFatalException" format:@"%@", error.localizedDescription];
+}
+
 @implementation RCTUIManager
 - (UIView *)viewForReactTag:(NSNumber *)reactTag
 {

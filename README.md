@@ -46,6 +46,7 @@ await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) // in a NitroUI app
 | [expo-crypto](https://docs.expo.dev/versions/latest/sdk/crypto/) | 58.0.9 | ✅ | ❌ | **Android:** Mixes Expo Modules v2 with the legacy Android API (AES). |
 | [expo-device](https://docs.expo.dev/versions/latest/sdk/device/) | 58.0.5 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
 | [expo-document-picker](https://docs.expo.dev/versions/latest/sdk/document-picker/) | 58.0.5 | ✅ | ❌ | **Android:** Legacy Android API. |
+| [expo-image-picker](https://docs.expo.dev/versions/latest/sdk/image-picker/) | 58.0.10 | ✅ | ❌ | **iOS:** Needs `NSPhotoLibraryUsageDescription`, and `NSCameraUsageDescription` / `NSMicrophoneUsageDescription` for the camera, in Info.plist.<br>**Android:** Legacy Android API. |
 | [expo-keep-awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/) | 58.0.4 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
 | [expo-local-authentication](https://docs.expo.dev/versions/latest/sdk/local-authentication/) | 58.0.3 | ✅ | ❌ | **iOS:** Face ID needs `NSFaceIDUsageDescription` in Info.plist.<br>**Android:** Legacy Android API. |
 | [expo-mail-composer](https://docs.expo.dev/versions/latest/sdk/mail-composer/) | 58.0.4 | ✅ | ❌ | **Android:** Legacy Android API. |
@@ -58,10 +59,13 @@ await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) // in a NitroUI app
 | [expo-sms](https://docs.expo.dev/versions/latest/sdk/sms/) | 58.0.3 | ✅ | ❌ | **Android:** Legacy Android API. |
 | [expo-speech](https://docs.expo.dev/versions/latest/sdk/speech/) | 58.0.4 | ✅ | ❌ | **Android:** Legacy Android API. |
 | [expo-store-review](https://docs.expo.dev/versions/latest/sdk/storereview/) | 58.0.3 | ✅ | ❌ | **iOS:** storeUrl() is null: NitroUI apps have no Expo app config.<br>**Android:** Legacy Android API. |
+| [expo-tracking-transparency](https://docs.expo.dev/versions/latest/sdk/tracking-transparency/) | 58.1.0 | ✅ | ❌ | **iOS:** Needs `NSUserTrackingUsageDescription` in Info.plist.<br>**Android:** Legacy Android API. |
 | [expo-video-thumbnails](https://docs.expo.dev/versions/latest/sdk/video-thumbnails/) | 58.0.3 | ✅ | ❌ | **Android:** Legacy Android API. |
+| [expo-web-browser](https://docs.expo.dev/versions/latest/sdk/web-browser/) | 58.1.0 | ✅ | ❌ | **Android:** Legacy Android API. |
 | [expo-image-manipulator](https://docs.expo.dev/versions/latest/sdk/image-manipulator/) | — | ❌ | ❌ | **iOS:** Depends on SDWebImageWebPCoder, a CocoaPods dependency: nitro-expo does not add third-party iOS dependencies yet.<br>**Android:** Legacy Android API. |
 | [expo-localization](https://docs.expo.dev/versions/latest/sdk/localization/) | — | ❌ | ❌ | **iOS:** Imports React Native `RCTI18nUtil` (right-to-left layout).<br>**Android:** Legacy Android API. |
 | [expo-notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) | — | ❌ | ❌ | **iOS:** App delegate hooks, permissions, task manager.<br>**Android:** Legacy Android API, Firebase services. |
+| [expo-sqlite](https://docs.expo.dev/versions/latest/sdk/sqlite/) | — | ❌ | ❌ | **iOS:** Compiles its own SQLite (C sources, build flags from its podspec), and its JS imports expo-asset: neither is supported yet.<br>**Android:** Expo Modules v2, but builds its own native library with CMake, which nitro-expo does not run for modules yet; its JS imports expo-asset. |
 
 ✅ supported and verified · 🟡 not tested yet · ❌ not supported. Expo SDK 58
 (expo-modules-core 58.2.0). Generated from
@@ -205,7 +209,8 @@ fast as Nitro.
 - No native views (Expo `requireNativeView` components): importing a module that declares one works,
   rendering the view logs a warning and renders nothing.
 - Android supports only modules published with Expo Modules v2 (see the table).
-- On iOS, modules that need a third-party CocoaPods dependency (expo-image-manipulator) are not built yet.
+- Modules that need a third-party CocoaPods dependency (expo-image-manipulator) or compile their own C/C++
+  (expo-sqlite) are not built yet.
 - NitroUI 0.2 itself needs R8 keep rules for minified Android release builds (see
   [example/android/app/proguard-rules.pro](example/android/app/proguard-rules.pro)); nitro-expo ships its own.
 

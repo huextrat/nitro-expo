@@ -273,4 +273,32 @@ export const demos: ExpoModuleDemo[] = [
       },
     ],
   },
+  {
+    id: 'expo-web-browser',
+    nativeName: 'ExpoWebBrowser',
+    summary: 'Opens web pages in the system browser view, and runs auth sessions.',
+    actions: [
+      { label: 'openBrowserAsync(expo.dev)', run: async () => (await import('expo-web-browser')).openBrowserAsync('https://expo.dev', { controlsColor: '#ff5a1f' }), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-image-picker',
+    nativeName: 'ExponentImagePicker',
+    summary: 'Picks images and videos from the library, or takes them with the camera.',
+    actions: [
+      { label: 'getMediaLibraryPermissionsAsync()', run: async () => (await (await import('expo-image-picker')).getMediaLibraryPermissionsAsync()).status },
+      { label: 'getCameraPermissionsAsync()', run: async () => (await (await import('expo-image-picker')).getCameraPermissionsAsync()).status },
+      { label: 'launchImageLibraryAsync()', run: async () => (await import('expo-image-picker')).launchImageLibraryAsync(), interactive: true },
+    ],
+  },
+  {
+    id: 'expo-tracking-transparency',
+    nativeName: 'ExpoTrackingTransparency',
+    summary: 'Asks for App Tracking Transparency permission.',
+    actions: [
+      { label: 'isAvailable()', run: async () => (await import('expo-tracking-transparency')).isAvailable() },
+      { label: 'getTrackingPermissionsAsync()', run: async () => (await (await import('expo-tracking-transparency')).getTrackingPermissionsAsync()).status },
+      { label: 'requestTrackingPermissionsAsync()', run: async () => (await (await import('expo-tracking-transparency')).requestTrackingPermissionsAsync()).status, interactive: true },
+    ],
+  },
 ]
