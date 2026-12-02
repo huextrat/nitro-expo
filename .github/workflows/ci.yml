@@ -27,10 +27,16 @@ jobs:
       # README compatibility table in sync with compatibility.json.
       - run: bun run check
       - name: Changeset
-        if: github.event_name == 'pull_request'
-        # Every pull request that changes a package says how (`bun changeset`), or adds an empty
-        # changeset (`bun changeset --empty`) when it does not need a release.
-        run: bunx changeset status --since=origin/${{ github.base_ref }}
+        # The version pull request (changeset-release/*) consumes the changesets, so it has none left.
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'changeset-release/')
+        # A pull request that changes a published package says how, for the changelog (`bun changeset`).
+        # Others (docs, CI, example app, dependency updates outside packages/) need none.
+        run: |
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '^packages/'; then
+            bunx changeset status --since="origin/${{ github.base_ref }}"
+          else
+            echo "No package changed: no changeset needed."
+          fi
 
   android:
     name: Android (example app)
@@ -60,7 +66,7 @@ jobs:
   ios:
     name: iOS (example app)
     needs: checks
-    runs-on: macos-26
+    runs-on: xcode-27 # GitHub's macOS image with Xcode 27 (macos-26 only has Xcode 26)
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
