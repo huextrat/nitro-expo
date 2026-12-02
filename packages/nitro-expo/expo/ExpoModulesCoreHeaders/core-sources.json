@@ -1,0 +1,46 @@
+{
+  "$comment": "Which expo-modules-core/ios sources nitro-expo compiles, unchanged. Paths are relative to expo-modules-core/ios. Every exclusion names its reason.",
+  "swiftExcludeDirs": {
+    "Tests": "tests",
+    "Benchmarks": "benchmarks",
+    "WorkletsTests": "tests",
+    "Worklets": "separate product (ExpoModulesWorklets), needs react-native-worklets",
+    "WorkletsAdapter": "separate product, needs react-native-worklets",
+    "DevTools": "React Native network inspector"
+  },
+  "swiftExcludeFiles": {},
+  "objcSources": [
+    "EXAppDefines.m",
+    "Core/Modules/CoreModuleHelper.m",
+    "Interfaces/Permissions/EXPermissionsMethodsDelegate.m",
+    "Legacy/EXExportedModule.m",
+    "Legacy/EXSingletonModule.m",
+    "Legacy/EXUtilities.m",
+    "Legacy/ModuleRegistry/EXModuleRegistry.m",
+    "Legacy/ModuleRegistryProvider/EXModuleRegistryProvider.m",
+    "Legacy/Services/Permissions/EXPermissionsService.m",
+    "Utilities/EXImageLoader.m",
+    "JS/EXJSIInstaller.mm",
+    "../common/cpp/EventEmitter.cpp",
+    "../common/cpp/LazyObject.cpp",
+    "../common/cpp/NativeModule.cpp",
+    "../common/cpp/SharedObject.cpp",
+    "../common/cpp/SharedRef.cpp",
+    "../common/cpp/JSI/JSIUtils.cpp",
+    "../common/cpp/JSI/MemoryBuffer.cpp",
+    "../common/cpp/JSI/ObjectDeallocator.cpp",
+    "JS/EXJSUtils.mm",
+    "JS/EXSharedObjectUtils.mm",
+    "JSI/EXJSIConversions.mm"
+  ],
+  "$overlays": {
+    "overlay/objc/EXHostWrapper+Nitro.mm": "replaces Fabric/EXHostWrapper.mm (wraps RCTHost)",
+    "overlay/objc/ExpoFabricViewObjC+Nitro.mm": "replaces Fabric/ExpoFabricViewObjC.mm (Fabric component view)",
+    "overlay/objc/EXOptimizedFunctionUtils+Nitro.mm": "replaces JS/EXOptimizedFunctionUtils.mm (TurboModule utils)",
+    "overlay/objc/SwiftUIVirtualViewObjCDev+Nitro.mm": "replaces Core/Views/SwiftUI/SwiftUIVirtualViewObjCDev.mm (Fabric SwiftUI host, dev variant)",
+    "overlay/objc/SwiftUIVirtualViewObjC+Nitro.mm": "replaces Core/Views/SwiftUI/SwiftUIVirtualViewObjC.mm (Fabric SwiftUI host)"
+  },
+  "$notes": {
+    "../common/cpp/JSI/TypedArray.cpp": "not compiled: expo::nameToKindMap and expo::getTypedArrayKindForName are also defined by ExpoModulesJSI-Cxx/TypedArray.cpp. Upstream links them into two dynamic frameworks; here everything links statically."
+  }
+}

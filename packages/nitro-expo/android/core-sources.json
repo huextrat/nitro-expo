@@ -1,0 +1,21 @@
+{
+  "$comment": "Files of expo-modules-core (npm, android/src/main/java) compiled UNCHANGED into NitroUI's :runtime. Only what Expo Modules v2 modules import from the legacy core; the legacy runtime itself (AppContext, ModuleDefinition...) is NOT compiled.",
+  "kotlin": [
+    "expo/modules/kotlin/exception/CodedException.kt",
+    "expo/modules/core/interfaces/DoNotStrip.java",
+    "expo/modules/kotlin/types/descriptors/TypeDescriptor.kt",
+    "expo/modules/kotlin/types/descriptors/typeDescriptorOf.kt",
+    "expo/modules/core/utilities/KotlinUtilities.kt",
+    "expo/modules/core/errors/CodedException.java",
+    "expo/modules/core/interfaces/CodedThrowable.java"
+  ],
+  "$why": {
+    "expo/modules/kotlin/exception/CodedException.kt": "Base class of module errors (expo-haptics arguments/HapticsExceptions.kt:3). Extends io.github.expo.modules.v2.JavaScriptThrowable.",
+    "expo/modules/core/interfaces/DoNotStrip.java": "Annotation used by CodedException.kt:4.",
+    "expo/modules/kotlin/types/descriptors/TypeDescriptor.kt": "Parameter type of CodedException subclasses (CodedException.kt:5).",
+    "expo/modules/kotlin/types/descriptors/typeDescriptorOf.kt": "Same package as TypeDescriptor.kt, which calls it.",
+    "expo/modules/core/utilities/KotlinUtilities.kt": "`ifNull`, imported by expo-clipboard.",
+    "expo/modules/core/errors/CodedException.java": "Legacy coded error that CodedException.kt:16 (toCodedException) converts from.",
+    "expo/modules/core/interfaces/CodedThrowable.java": "Interface of core/errors/CodedException.java."
+  }
+}

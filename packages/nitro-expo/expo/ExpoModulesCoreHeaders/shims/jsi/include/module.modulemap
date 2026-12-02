@@ -1,0 +1,7 @@
+// expo-modules-jsi does `internal import jsi`. NitroUI's Hermes already vends jsi.h in the clang module
+// `HermesJSI`; this module only re-exports it under the name Expo expects.
+module jsi {
+  requires cplusplus
+  header "jsi_reexport.h"
+  export *
+}

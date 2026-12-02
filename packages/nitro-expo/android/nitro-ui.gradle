@@ -1,0 +1,74 @@
+// nitro-expo: Android half of the compat layer. NitroUI applies this script to its `:runtime` library
+// (nitro-ui-runtime/android/build.gradle.kts), which compiles every module's Kotlin and C++.
+//
+// It adds, without modifying any Expo file:
+//   - Expo Modules v2 (Maven Central, the version expo-modules-core pins) minus react-android;
+//   - the v2 Kotlin compiler plugin, as Expo's Gradle plugin `io.github.expo.modules.v2` would;
+//   - the unchanged Kotlin sources of the allowlisted modules and of the few expo-modules-core files
+//     they import (android/core-sources.json), plus their AndroidManifest.xml / res;
+//   - React Native stand-ins (shims/react) for the RN types Expo code names;
+//   - the v2 C++ sources, built by nitro-ui.cmake.
+// android/generated/expo.json is written by scripts/link.ts from the installed npm packages.
+import groovy.json.JsonSlurper
+
+def nitroExpoAndroid = buildscript.sourceFile.parentFile
+def expoConfigFile = new File(nitroExpoAndroid, 'generated/expo.json')
+if (!expoConfigFile.isFile()) {
+  throw new GradleException("nitro-expo: ${expoConfigFile} is missing. Run `bun <nitro-expo>/scripts/link.ts` in the app first.")
+}
+def expoConfig = new JsonSlurper().parse(expoConfigFile)
+def v2Version = expoConfig.expoModulesV2Version
+def kotlinVersion = project.extensions.getByName('kotlin').coreLibrariesVersion
+
+android.sourceSets.main.java.srcDirs += [
+  new File(nitroExpoAndroid, 'shims/react'),
+  new File(nitroExpoAndroid, 'generated/expo-modules-core'),
+] + expoConfig.modules.collect { new File(it.java) }
+// R8: Expo's own consumer rules (expo-modules-core) and nitro-expo's, passed on to the app.
+android.defaultConfig.consumerProguardFiles(new File(expoConfig.proguardRules), new File(nitroExpoAndroid, 'proguard-rules.pro'))
+android.sourceSets.main.res.srcDirs += expoConfig.modules.findAll { it.res != null }.collect { new File(it.res) }
+
+// Library manifests are not merged from source sets, so each module's manifest is added to every
+// variant as an extra manifest (e.g. expo-haptics' VIBRATE permission).
+androidComponents {
+  onVariants(selector().all()) { variant ->
+    expoConfig.modules.findAll { it.manifest != null }.each { variant.sources.manifests.addStaticManifestFile(it.manifest) }
+  }
+}
+
+configurations {
+  nitroExpoV2Cpp
+}
+
+dependencies {
+  // react-android is a runtime dependency of the v2 artifact, used only by its React Native entry
+  // points (ReactRuntime, ReactJSScheduler), which nitro-expo does not call. Its libjsi.so would
+  // also clash with NitroUI's Hermes.
+  api("io.github.expo:expo-modules-v2-react:${v2Version}") {
+    exclude group: 'com.facebook.react'
+  }
+  // Prefab package for find_package(kolibri-android) in nitro-ui.cmake; version comes from the line above.
+  implementation 'io.github.expo.kolibri:kolibri-android'
+  implementation "io.github.expo.pika:pika-api:${expoConfig.pikaVersion}"
+  // What ExpoModulesV2GradlePlugin.getPluginArtifact() adds: one artifact per Kotlin version.
+  kotlinCompilerPluginClasspath "io.github.expo:expo-modules-v2-compiler-plugin:${v2Version}-${kotlinVersion}"
+  nitroExpoV2Cpp "io.github.expo:expo-modules-v2-react:${v2Version}:cpp@zip"
+  // What each module's own android/build.gradle declares (read by scripts/link.ts).
+  expoConfig.modules.each { module -> module.dependencies.each { implementation it } }
+}
+
+// ExpoModulesV2GradlePlugin also turns incremental compilation off for the compilations it touches.
+tasks.matching { it.name.startsWith('compile') && it.name.endsWith('Kotlin') }.configureEach {
+  it.incremental = false
+}
+
+def v2CppDirectory = new File(project.layout.buildDirectory.get().asFile, 'nitro-expo/expo-modules-v2-cpp')
+def unpackV2Cpp = tasks.register('nitroExpoUnpackV2Cpp', Sync) {
+  from(project.provider { zipTree(configurations.nitroExpoV2Cpp.singleFile) })
+  into(v2CppDirectory)
+}
+// CMake needs the sources on disk before it configures (same as expo-modules-core's build.gradle).
+tasks.matching { it.name.startsWith('configureCMake') || it.name.startsWith('buildCMake') }.configureEach {
+  it.dependsOn(unpackV2Cpp)
+}
+android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DNITRO_EXPO_V2_CPP_DIR=${v2CppDirectory.absolutePath}")

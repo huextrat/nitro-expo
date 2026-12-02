@@ -1,0 +1,21 @@
+{
+  "name": "@nitro-expo/expo",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huextrat/nitro-expo.git"
+  },
+  "description": "Stand-in for the `expo` package in NitroUI apps, installed under the name `expo` by `nitro-expo setup`. Re-exports `expo-modules-core`, which setup installs as @nitro-expo/expo-modules-core; never imports react-native.",
+  "peerDependencies": {
+    "expo-modules-core": "*"
+  }
+}

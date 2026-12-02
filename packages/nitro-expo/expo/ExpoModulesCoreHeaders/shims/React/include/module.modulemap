@@ -1,0 +1,7 @@
+// Stand-in for React Native's `React` clang module. NitroUI apps have no React Native: this declares
+// only the symbols that expo-modules-core (non-view parts) references, so its sources compile
+// unchanged. Every implementation is inert (see ReactStub.m). Keep this list minimal and documented.
+module React {
+  umbrella header "React/ReactStub.h"
+  export *
+}

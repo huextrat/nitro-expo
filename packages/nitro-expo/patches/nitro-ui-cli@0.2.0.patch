@@ -1,0 +1,14 @@
+diff --git a/src/appPackage.ts b/src/appPackage.ts
+index f21f5d27de007479a52215c20628428458bcfed6..e83777946c523538f8a5e77b69a9513cd28b7430 100644
+--- a/src/appPackage.ts
++++ b/src/appPackage.ts
+@@ -19,7 +19,8 @@ import PackageDescription
+ 
+ let package = Package(
+   name: "NitroUIApp",
+-  platforms: [.iOS(.v16)],
++  // Patched by nitro-expo: Expo modules need iOS 16.4 (Swift foreign reference types).
++  platforms: [.iOS("16.4")],
+   products: [.library(name: "NitroUIApp", targets: ["NitroUIApp"])],
+   dependencies: [
+ ${dependencies.join(',\n')}

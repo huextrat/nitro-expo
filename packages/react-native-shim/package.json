@@ -1,0 +1,21 @@
+{
+  "name": "@nitro-expo/react-native",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huextrat/nitro-expo.git"
+  },
+  "description": "Stand-in for `react-native` in NitroUI apps, installed under the name `react-native` by `nitro-expo setup`, for Expo module packages whose JS imports a few React Native helpers. Exports only what supported modules use; anything else fails at bundle time, on purpose.",
+  "peerDependencies": {
+    "nitro-ui-core": "*"
+  }
+}
