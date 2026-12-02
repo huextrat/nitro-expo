@@ -1,0 +1,6 @@
+process attach --pid 91221
+breakpoint set -n "-[UIImpactFeedbackGenerator impactOccurred]" -G true -C "bt 14"
+breakpoint set -n "-[UINotificationFeedbackGenerator notificationOccurred:]" -G true -C "bt 14"
+breakpoint set -n "-[UISelectionFeedbackGenerator selectionChanged]" -G true -C "bt 14"
+breakpoint set -n nitroExpoInstall -G true -C "bt 6"
+continue

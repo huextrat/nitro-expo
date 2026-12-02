@@ -1,0 +1,46 @@
+(lldb) command source -s 0 'logs/lldb-haptics.txt'
+Executing commands in 'logs/lldb-haptics.txt'.
+(lldb) process attach --pid 91221
+Process 91221 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+      frame #0: 0x0000000100500b5c libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x100500b5c <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x100500b60 <+0>: mov    x16, #-0x30               ; =-48 
+    0x100500b64 <+4>: svc    #0x80
+    0x100500b68 <+8>: ret    
+Target 0: (NitroUI) stopped.
+Executable binary set to "~/Library/Developer/CoreSimulator/Devices/DB08E90D-BBAA-459E-9C41-0786698C19A3/data/Containers/Bundle/Application/16840A38-D3D3-4B57-BEB1-1C12468E639F/NitroUI.app/NitroUI".
+Architecture set to: arm64-apple-ios-simulator.
+(lldb) breakpoint set -n "-[UIImpactFeedbackGenerator impactOccurred]" -G true -C "bt 14"
+Breakpoint 1: where = UIKitCore`-[UIImpactFeedbackGenerator impactOccurred], address = 0x00000001c40e28fc
+(lldb) breakpoint set -n "-[UINotificationFeedbackGenerator notificationOccurred:]" -G true -C "bt 14"
+Breakpoint 2: where = UIKitCore`-[UINotificationFeedbackGenerator notificationOccurred:], address = 0x00000001c40e3898
+(lldb) breakpoint set -n "-[UISelectionFeedbackGenerator selectionChanged]" -G true -C "bt 14"
+Breakpoint 3: where = UIKitCore`-[UISelectionFeedbackGenerator selectionChanged], address = 0x00000001c40e5e9c
+(lldb) breakpoint set -n nitroExpoInstall -G true -C "bt 6"
+Breakpoint 4: 2 locations.
+(lldb) continue
+(lldb)  bt 14
+* thread #5, name = 'Task 9', queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+  * frame #0: 0x00000001c40e28fc UIKitCore`-[UIImpactFeedbackGenerator impactOccurred]
+    frame #1: 0x000000010504c280 NitroUI.debug.dylib`HapticsModule.impactAsync(style=heavy) at HapticsModule.swift:20:15
+    frame #2: 0x000000010504e238 NitroUI.debug.dylib`closure #1 in closure #2 in HapticsModule._decorateModule(, arg0=heavy) at @__swiftmacro_11ExpoHaptics0B6Module0aC0fMm_.swift:21:18
+    frame #4: 0x0000000104ff51e4 NitroUI.debug.dylib`closure #1 in closure #1 in JavaScriptRuntime.createAsyncFunction(body=0x000000010528ab78 NitroUI.debug.dylib`async function pointer to partial apply forwarder for closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable () async -> ExpoModulesJSI.JavaScriptValue in closure #2 @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> @ExpoModulesJSI.JavaScriptActor @Sendable () async throws -> ExpoModulesJSI.JavaScriptValue in ExpoHaptics.HapticsModule._decorateModule(object: ExpoModulesJSI.JavaScriptObject, in: ExpoModulesJSI.JavaScriptRuntime) throws -> (), promise=<unavailable>) at JavaScriptRuntime.swift:651:36
+    frame #6: 0x0000000105003ff0 NitroUI.debug.dylib`closure #1 in closure #1 in JavaScriptRuntime.Scheduler.schedule(closure=0x0000000105288e98 NitroUI.debug.dylib`async function pointer to partial apply forwarder for closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable () async -> () in closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> ExpoModulesJSI.JavaScriptValue in ExpoModulesJSI.JavaScriptRuntime.createAsyncFunction(Swift.String, __owned @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> @ExpoModulesJSI.JavaScriptActor @Sendable () async throws -> ExpoModulesJSI.JavaScriptValue) -> ExpoModulesJSI.JavaScriptFunction) at JavaScriptRuntimeScheduler.swift:89:21
+(lldb)  bt 14
+* thread #8, name = 'Task 10', queue = 'com.apple.main-thread', stop reason = breakpoint 2.1
+  * frame #0: 0x00000001c40e3898 UIKitCore`-[UINotificationFeedbackGenerator notificationOccurred:]
+    frame #1: 0x000000010504bfd0 NitroUI.debug.dylib`HapticsModule.notificationAsync(notificationType=success) at HapticsModule.swift:12:15
+    frame #2: 0x000000010504dd70 NitroUI.debug.dylib`closure #1 in closure #1 in HapticsModule._decorateModule(, arg0=success) at @__swiftmacro_11ExpoHaptics0B6Module0aC0fMm_.swift:11:18
+    frame #4: 0x0000000104ff51e4 NitroUI.debug.dylib`closure #1 in closure #1 in JavaScriptRuntime.createAsyncFunction(body=0x000000010528ab88 NitroUI.debug.dylib`async function pointer to partial apply forwarder for closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable () async -> ExpoModulesJSI.JavaScriptValue in closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> @ExpoModulesJSI.JavaScriptActor @Sendable () async throws -> ExpoModulesJSI.JavaScriptValue in ExpoHaptics.HapticsModule._decorateModule(object: ExpoModulesJSI.JavaScriptObject, in: ExpoModulesJSI.JavaScriptRuntime) throws -> (), promise=<unavailable>) at JavaScriptRuntime.swift:651:36
+    frame #6: 0x0000000105003ff0 NitroUI.debug.dylib`closure #1 in closure #1 in JavaScriptRuntime.Scheduler.schedule(closure=0x0000000105288e98 NitroUI.debug.dylib`async function pointer to partial apply forwarder for closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable () async -> () in closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> ExpoModulesJSI.JavaScriptValue in ExpoModulesJSI.JavaScriptRuntime.createAsyncFunction(Swift.String, __owned @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> @ExpoModulesJSI.JavaScriptActor @Sendable () async throws -> ExpoModulesJSI.JavaScriptValue) -> ExpoModulesJSI.JavaScriptFunction) at JavaScriptRuntimeScheduler.swift:89:21
+(lldb)  bt 14
+* thread #9, name = 'Task 11', queue = 'com.apple.main-thread', stop reason = breakpoint 3.1
+  * frame #0: 0x00000001c40e5e9c UIKitCore`-[UISelectionFeedbackGenerator selectionChanged]
+    frame #1: 0x000000010504c4f4 NitroUI.debug.dylib`HapticsModule.selectionAsync() at HapticsModule.swift:28:15
+    frame #2: 0x000000010504e5a8 NitroUI.debug.dylib`closure #1 in closure #3 in HapticsModule._decorateModule() at @__swiftmacro_11ExpoHaptics0B6Module0aC0fMm_.swift:30:18
+    frame #4: 0x0000000104ff51e4 NitroUI.debug.dylib`closure #1 in closure #1 in JavaScriptRuntime.createAsyncFunction(body=0x000000010528ab68 NitroUI.debug.dylib`async function pointer to partial apply forwarder for closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable () async -> ExpoModulesJSI.JavaScriptValue in closure #3 @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> @ExpoModulesJSI.JavaScriptActor @Sendable () async throws -> ExpoModulesJSI.JavaScriptValue in ExpoHaptics.HapticsModule._decorateModule(object: ExpoModulesJSI.JavaScriptObject, in: ExpoModulesJSI.JavaScriptRuntime) throws -> (), promise=<unavailable>) at JavaScriptRuntime.swift:651:36
+    frame #6: 0x0000000105003ff0 NitroUI.debug.dylib`closure #1 in closure #1 in JavaScriptRuntime.Scheduler.schedule(closure=0x0000000105288e98 NitroUI.debug.dylib`async function pointer to partial apply forwarder for closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable () async -> () in closure #1 @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> ExpoModulesJSI.JavaScriptValue in ExpoModulesJSI.JavaScriptRuntime.createAsyncFunction(Swift.String, __owned @ExpoModulesJSI.JavaScriptActor @Sendable (ExpoModulesJSI.JavaScriptUnownedValue, __owned ExpoModulesJSI.JavaScriptValuesBuffer) throws -> @ExpoModulesJSI.JavaScriptActor @Sendable () async throws -> ExpoModulesJSI.JavaScriptValue) -> ExpoModulesJSI.JavaScriptFunction) at JavaScriptRuntimeScheduler.swift:89:21
