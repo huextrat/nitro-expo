@@ -20,6 +20,9 @@ packages/nitro-expo/expo/ExpoModulesCoreHeaders/upstream/
 packages/nitro-expo/expo/ExpoModulesCoreHeaders/include/
 packages/nitro-expo/expo/ExpoModulesCoreHeaders/generated/
 packages/nitro-expo/expo/ExpoModulesCoreHeaders/Package.swift
+!packages/nitro-expo/expo/ExpoModulesJSI/
+packages/nitro-expo/expo/ExpoModulesJSI/upstream/
+packages/nitro-expo/expo/ExpoModulesJSI/Package.swift
 packages/nitro-expo/ios/generated/
 packages/nitro-expo/Package.swift
 packages/nitro-expo/android/generated/

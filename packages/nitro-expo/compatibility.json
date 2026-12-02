@@ -1,10 +1,10 @@
 {
-  "$comment": "Single source of truth for module support. `nitro-expo link` builds a module for a platform only when its status there is `supported` (or when the app lists it in `nitroExpo.include`). The README table is generated from this file: bun packages/nitro-expo/scripts/compat-table.ts. Statuses: supported (verified on a simulator/emulator), untested (no known blocker, not tried yet), unsupported (known blocker, see the note).",
+  "$comment": "Single source of truth for module support. `nitro-expo link` builds a module for a platform only when its status there is `supported` (or when the app lists it in `nitroExpo.include`). The README table is generated from this file: bun packages/nitro-expo/scripts/compat-table.ts. Statuses: supported (verified), untested (no known blocker, not tried yet), unsupported (known blocker, see the note).",
   "expoSdk": 58,
-  "expoModulesCore": "58.0.30",
+  "expoModulesCore": "58.2.0",
   "modules": {
     "expo-haptics": {
-      "version": "58.0.7",
+      "version": "58.0.8",
       "ios": "supported",
       "android": "supported",
       "checked": "impactAsync, notificationAsync, selectionAsync (UIKit breakpoints on iOS, vibrator history on Android)"
@@ -62,27 +62,35 @@
       }
     },
     "expo-sharing": {
-      "ios": "untested",
+      "version": "58.0.24",
+      "ios": "supported",
       "android": "unsupported",
       "notes": {
-        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository)."
-      }
+        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository).",
+        "ios": "No incoming shares (`useIncomingShare`): they need Expo's share extension setup."
+      },
+      "checked": "isAvailableAsync, shareAsync (share sheet, promise resolved on dismissal)"
     },
     "expo-store-review": {
-      "ios": "untested",
+      "ios": "unsupported",
       "android": "unsupported",
       "notes": {
-        "ios": "Its JS imports `expo-constants` and React Native `Linking`.",
+        "ios": "NitroUI's bundler does not resolve `.native.js` files, so its JS loads the web stand-in of the native module.",
         "android": "Legacy Android API."
       }
     },
     "expo-constants": {
-      "ios": "untested",
+      "version": "58.0.16",
+      "ios": "supported",
       "android": "unsupported",
       "notes": {
-        "ios": "Objective-C sources; reads the app manifest Expo tooling generates.",
-        "android": "Legacy Android API."
-      }
+        "android": "Legacy Android API.",
+        "ios": "`expoConfig` and `manifest` are empty: NitroUI apps have no Expo app config."
+      },
+      "iosExclude": {
+        "EXConstantsObjC": "legacy EXConstantsService; since SDK 58 the Swift module reads its constants from expo-modules-core's ConstantsProvider"
+      },
+      "checked": "deviceName, executionEnvironment, systemFonts, getWebViewUserAgentAsync"
     },
     "expo-localization": {
       "ios": "unsupported",

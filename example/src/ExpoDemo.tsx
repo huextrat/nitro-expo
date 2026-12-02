@@ -9,7 +9,7 @@ type ClipboardModule = typeof import('expo-clipboard')
 const expoModules = (globalThis as { expo?: { modules?: Record<string, unknown> } }).expo?.modules
 const registered = (nativeName: string) => expoModules?.[nativeName] != null
 
-// One call per allowlisted module, run only where its native module is registered (Android only hosts
+// One call per supported module, run only where its native module is registered (Android only hosts
 // Expo Modules v2, see scripts/link.ts). Each line shows the value or the error.
 async function checkModules(): Promise<string[]> {
   const checks: [string, string, () => Promise<unknown>][] = [
@@ -37,6 +37,15 @@ async function checkModules(): Promise<string[]> {
       const Crypto = await import('expo-crypto')
       const digest = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, 'nitro-expo')
       return `sha256 ${digest.slice(0, 16)}…, uuid ${Crypto.randomUUID()}`
+    }],
+    ['expo-constants', 'ExponentConstants', async () => {
+      const { default: Constants } = await import('expo-constants')
+      const userAgent = await Constants.getWebViewUserAgentAsync()
+      return `${Constants.deviceName}, ${Constants.executionEnvironment}, ${Constants.systemFonts.length} fonts, user agent ${userAgent?.slice(0, 24)}…`
+    }],
+    ['expo-sharing', 'ExpoSharing', async () => {
+      const Sharing = await import('expo-sharing')
+      return `available ${await Sharing.isAvailableAsync()}`
     }],
   ]
   const lines: string[] = []
@@ -131,6 +140,9 @@ export function ExpoDemoScreen() {
         <Text color={0x666666ff} layout={{ marginTop: 16 }}>expo-clipboard: not available on this platform</Text>
       )}
       <Button label="Check modules" onPress={() => { checkModules().then(setModuleChecks) }} />
+      {registered('ExpoSharing') ? (
+        <Button label="Sharing.shareAsync(link)" onPress={run('shareAsync', async () => (await import('expo-sharing')).shareAsync('https://expo.dev'))} />
+      ) : null}
       {moduleChecks.map((line) => (
         <Text key={line} fontSize={12} color={0x666666ff} layout={{ marginTop: 4 }}>{line}</Text>
       ))}
