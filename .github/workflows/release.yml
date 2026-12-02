@@ -2,8 +2,9 @@ name: Release
 
 # On every push to main, changesets/action either opens (or updates) a "Version packages" pull
 # request from the pending changesets, or, once that pull request is merged, publishes the new
-# versions to npm. In pre-release mode (.changeset/pre.json) versions are 0.x.y-beta.N or -rc.N
-# and are published under the beta / rc dist-tag. See RELEASING.md.
+# versions to npm. In pre-release mode (.changeset/pre.json) versions are 0.x.y-beta.N or -rc.N:
+# published under `latest` until a stable version exists, under the beta / rc dist-tag after
+# that (changesets' rule). See RELEASING.md.
 on:
   push:
     branches: [main]
@@ -38,7 +39,7 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm 11.5.1 or later (11.21 for dist-tags), and Node 22.14 or later.
+      # Trusted publishing needs npm 11.5.1 or later and Node 22.14 or later.
       - run: npm install -g npm@latest
       - run: bun install --frozen-lockfile
       - uses: changesets/action@v2

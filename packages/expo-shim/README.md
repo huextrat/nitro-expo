@@ -10,7 +10,7 @@ Do not install it by hand: `nitro-expo setup` adds it to your app under the name
 as `nitro-expo`:
 
 ```bash
-bunx nitro-expo@beta setup
+bunx nitro-expo setup
 ```
 
 See the [nitro-expo README](https://github.com/huextrat/nitro-expo#readme) for the supported modules and
