@@ -1,6 +1,6 @@
 {
   "name": "nitro-expo",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.0",
   "description": "Run Expo modules, unchanged, inside NitroUI apps (iOS and Android). Supports Expo SDK 58 with NitroUI 0.2.",
   "type": "module",
   "license": "MIT",
