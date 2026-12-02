@@ -1,4 +1,4 @@
-// Subset of the public JS API of `expo` / `expo-modules-core` (SDK 58) used by allowlisted modules.
+// Subset of the public JS API of `expo` / `expo-modules-core` (SDK 58) used by supported modules.
 // Upstream reference: expo-modules-core/src/requireNativeModule.ts, errors/CodedError.ts,
 // errors/UnavailabilityError.ts, PermissionsInterface.ts. Keep names and semantics identical.
 import { Platform as NitroPlatform } from 'nitro-ui-core'

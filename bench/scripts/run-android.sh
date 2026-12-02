@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs an already built benchmark APK on an Android device/emulator N times and keeps the result lines.
 # Usage: bench/scripts/run-android.sh <adb-serial> <path/to/app.apk> <package> <label> [runs=5]
-# Writes logs/bench-android-<label>-run<i>.txt (one line per measurement, plus nitro-expo's install time).
+# Writes bench/results/bench-android-<label>-run<i>.txt (one line per measurement, plus nitro-expo's install time).
 set -euo pipefail
 serial=$1 apk=$2 package=$3 label=$4 runs=${5:-5}
 root=$(cd "$(dirname "$0")/../.." && pwd)
@@ -21,7 +21,7 @@ for run in $(seq 1 "$runs"); do
   {
     echo "$capture" | grep -oE "attached to NitroUI's runtime in [0-9.]+ ms" | head -1 || true
     echo "$capture" | grep -oE '\[bench\] [a-z-]+ +(firstAccess|noop|add|noopAsync|noopAsyncHop) +median.*' || true
-  } > "$root/logs/bench-android-$label-run$run.txt"
-  echo "run $run: $(wc -l < "$root/logs/bench-android-$label-run$run.txt") lines"
+  } > "$root/bench/results/bench-android-$label-run$run.txt"
+  echo "run $run: $(wc -l < "$root/bench/results/bench-android-$label-run$run.txt") lines"
 done
 "$adb" -s "$serial" shell am force-stop "$package"

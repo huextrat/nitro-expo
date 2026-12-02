@@ -4,7 +4,7 @@
 // It adds, without modifying any Expo file:
 //   - Expo Modules v2 (Maven Central, the version expo-modules-core pins) minus react-android;
 //   - the v2 Kotlin compiler plugin, as Expo's Gradle plugin `io.github.expo.modules.v2` would;
-//   - the unchanged Kotlin sources of the allowlisted modules and of the few expo-modules-core files
+//   - the unchanged Kotlin sources of the linked modules and of the few expo-modules-core files
 //     they import (android/core-sources.json), plus their AndroidManifest.xml / res;
 //   - React Native stand-ins (shims/react) for the RN types Expo code names;
 //   - the v2 C++ sources, built by nitro-ui.cmake.

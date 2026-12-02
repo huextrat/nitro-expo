@@ -168,12 +168,11 @@ flowchart LR
   of their APIs that Expo module packages use.
 
 Every deviation from Expo is declared in a JSON file with its reason, so a new Expo release is a recompile in
-which the compiler lists what changed. The full design and every measurement are in
-[docs/REPORT.md](docs/REPORT.md).
+which the compiler lists what changed. The details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Performance
 
-Release builds on the simulator and emulator ([methodology](bench/README.md), [results](docs/REPORT.md)):
+Release builds on the simulator and emulator ([details](docs/PERFORMANCE.md), [benchmark](bench/README.md)):
 
 | Call | nitro-expo | Expo app (React Native) | Nitro module |
 |---|:---:|:---:|:---:|
@@ -181,7 +180,7 @@ Release builds on the simulator and emulator ([methodology](bench/README.md), [r
 | Synchronous, Android | 43 ns | 56 ns | 55 ns |
 | Async, iOS | 3.0 µs | 3.2 µs | 0.3 µs ¹ |
 | Async, Android | 2.3 µs | 2.6 µs | 1.1 µs ¹ |
-| Expo runtime start-up | 12 ms (iOS) · 4.5 ms (Android) | in React Native's start-up | — |
+| Expo runtime start-up | 13 ms (iOS) · 4.5 ms (Android) | in React Native's start-up | — |
 
 ¹ A Nitro promise that is already resolved. For async work that runs on another thread, Expo modules are as
 fast as Nitro.
@@ -203,7 +202,7 @@ fast as Nitro.
 | [`packages/*-shim`](packages) | the JS stand-ins for `expo`, `expo-modules-core` and `react-native` |
 | [`example/`](example) | a NitroUI app that calls every supported module |
 | [`bench/`](bench) | the Release benchmark |
-| [`docs/`](docs) | the design study and analyses |
+| [`docs/`](docs) | [architecture](docs/ARCHITECTURE.md) and [performance](docs/PERFORMANCE.md) |
 
 To try unreleased changes in your app, pack the packages and point `setup` at them:
 

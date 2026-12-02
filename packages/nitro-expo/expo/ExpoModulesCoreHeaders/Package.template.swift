@@ -114,7 +114,7 @@ let package = Package(
           "-Xfrontend", "-clang-header-expose-decls=has-expose-attr",
           "-Xcc", "-iapinotes-modules", "-Xcc", "\(here)/generated/apinotes",
           "-Xcc", "-I\(here)/shims/jsi/include",
-          // WORKAROUND (draft upstream issue in REPORT.md): JavaScriptActor.checkIsolated() asserts
+          // WORKAROUND (docs/ARCHITECTURE.md): JavaScriptActor.checkIsolated() asserts
           // that the JS thread is React Native's "com.facebook.react.runtime.JavaScript" thread
           // (Runtime/JavaScriptActor.swift). NitroUI runs JS on the main thread, so every Debug
           // dynamic isolation check traps. Release builds of Expo compile the assert out; do the

@@ -1,3 +1,0 @@
-baseline: 19.4 Mo arm64 (frameworks 0.0 Mo)
-nitro-expo: 24.0 Mo arm64 (frameworks 0.0 Mo)
-expo-rn: 28.4 Mo arm64 (frameworks 25.4 Mo)

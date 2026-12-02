@@ -1,7 +1,7 @@
 // Links the installed Expo packages into this module so SwiftPM can build them unchanged.
 //
 // Layout produced (all symlinks, nothing is copied or patched):
-//   expo/<npm-name>                               -> <app>/node_modules/<npm-name>   (one per allowlisted module)
+//   expo/<npm-name>                               -> <app>/node_modules/<npm-name>   (one per linked module)
 //   expo/ExpoModulesCoreHeaders/upstream/<pkg>    -> <app>/node_modules/<pkg>         (expo-modules-core, -jsi, -macros)
 //
 // Expo's own SwiftPM integration uses the same trick (expo/scripts/spm/README.md, "direct/"):
@@ -155,7 +155,7 @@ writeFileSync(join(headersDir, 'generated/sources.json'), JSON.stringify({
   objc: selection.objcSources.map((f) => `upstream/expo-modules-core/ios/${f}`),
 }, null, 2) + '\n')
 
-// 2. Allowlisted modules. Their own Package.swift is NOT used: its contract changed within SDK 58
+// 2. Linked modules. Their own Package.swift is NOT used: its contract changed within SDK 58
 //    (58.0.7 on npm declares no dependencies and expects Expo's plugin to inject them; later
 //    revisions depend on `../ExpoModulesCoreHeaders`). nitro-expo/Package.swift declares one target
 //    per module instead, over the module's unchanged `ios/` sources.
@@ -210,7 +210,7 @@ for (const entry of readdirSync(expoDir)) {
 }
 
 // 3. Module list for the generated ExpoModulesProvider (see ios/ExpoModulesProvider.swift).
-//    Prototype: a syntactic scan. Expo's autolinking runs `ExpoModulesMacros scan-packages` instead.
+//    A syntactic scan. Expo's autolinking runs `ExpoModulesMacros scan-packages` instead.
 writeFileSync(join(moduleRoot, 'expo/modules.generated.json'), JSON.stringify(providers, null, 2) + '\n')
 mkdir_p(join(moduleRoot, 'ios/generated'))
 writeFileSync(
@@ -292,7 +292,7 @@ writeFileSync(join(moduleRoot, 'Package.swift'), moduleTemplate.replace('/*@@EXP
 
 // 5. Android (read by android/nitro-ui.gradle). Expo Modules v2 runs without React Native, so only
 //    v2 modules are supported; a module still written against the legacy ModuleDefinition API needs
-//    expo-modules-core's legacy runtime, which nitro-expo does not host (see REPORT.md).
+//    expo-modules-core's legacy runtime, which nitro-expo does not host (see docs/ARCHITECTURE.md).
 const androidDir = join(moduleRoot, 'android')
 const coreJava = join(core, 'android/src/main/java')
 const androidCore = JSON.parse(readFileSync(join(androidDir, 'core-sources.json'), 'utf8')) as { kotlin: string[] }

@@ -1,10 +1,10 @@
-// Aggregates logs/bench-<platform>-<label>-run<i>.txt into one Markdown table per platform.
+// Aggregates bench/results/bench-<platform>-<label>-run<i>.txt into one Markdown table per platform.
 // Each cell is the median over runs of each run's median, with the spread of run medians.
 // Usage: bun bench/scripts/summarize.ts [platform ...]   (default: ios android)
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-const logs = resolve(import.meta.dir, '../../logs')
+const logs = resolve(import.meta.dir, '../results')
 const platforms = process.argv.length > 2 ? process.argv.slice(2) : ['ios', 'android']
 const ops = ['firstAccess', 'noop', 'add', 'noopAsync', 'noopAsyncHop'] as const
 const line = /^\[bench\] (\S+)\s+(\S+)\s+median\s+(\d+) ns/
