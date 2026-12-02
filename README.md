@@ -1,84 +1,90 @@
+<div align="center">
+
 # nitro-expo
 
-Use Expo modules in [NitroUI](https://nitro-ui.com) apps. `import * as Haptics from 'expo-haptics'` works the
-same as in an Expo app, on iOS and Android, with the module's code left unchanged.
+**Use Expo modules in [NitroUI](https://nitro-ui.com) apps.**<br>
+Same imports, same APIs, unchanged module code, on iOS and Android.
 
-> **Status: early (0.1).** Supports Expo SDK 58 with NitroUI 0.2. Verified on the iOS simulator and the
-> Android emulator, in Debug and Release builds, not yet on physical devices. Native views are not supported.
+[![npm](https://img.shields.io/npm/v/nitro-expo/beta?label=npm%20%28beta%29&color=cb3837)](https://www.npmjs.com/package/nitro-expo)
+[![CI](https://github.com/huextrat/nitro-expo/actions/workflows/ci.yml/badge.svg)](https://github.com/huextrat/nitro-expo/actions/workflows/ci.yml)
+[![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020)](#compatibility)
+[![NitroUI](https://img.shields.io/badge/NitroUI-0.2-ff5a1f)](https://nitro-ui.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+</div>
+
+```tsx
+import * as Haptics from 'expo-haptics'
+
+await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) // in a NitroUI app
+```
+
+> [!NOTE]
+> **Beta.** Verified on the iOS simulator and the Android emulator, in Debug and Release builds; not yet on
+> physical devices. Native views are not supported.
+
+## Highlights
+
+- 🧩 **Your Expo modules, unchanged.** nitro-expo compiles Expo's published code; nothing is forked or rewritten.
+- ⚡️ **Expo's performance.** Calls cost the same as in an Expo app, and modern Expo modules are as fast as
+  Nitro modules for synchronous calls ([benchmark](#performance)).
+- 🛠️ **One command to set up.** `nitro-expo setup` configures the app; module detection is automatic.
+- 🔍 **Clear about what works.** Every module is listed per platform below, and the build prints why a module
+  is skipped.
 
 ## Compatibility
 
 <!-- compatibility-table:start -->
-Expo SDK 58 (expo-modules-core 58.0.30). Generated from
-[`packages/nitro-expo/compatibility.json`](packages/nitro-expo/compatibility.json), which also decides what
-`nitro-expo link` builds.
+| Module | Tested version | iOS | Android | Notes |
+|---|---|:---:|:---:|---|
+| [expo-application](https://docs.expo.dev/versions/latest/sdk/application/) | 58.1.2 | ✅ | ✅ |  |
+| [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) | 58.0.7 | ✅ | ✅ |  |
+| [expo-battery](https://docs.expo.dev/versions/latest/sdk/battery/) | 58.0.4 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
+| [expo-clipboard](https://docs.expo.dev/versions/latest/sdk/clipboard/) | 58.0.4 | ✅ | ❌ | **iOS:** No `ClipboardPasteButton` (native view).<br>**Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
+| [expo-crypto](https://docs.expo.dev/versions/latest/sdk/crypto/) | 58.0.9 | ✅ | ❌ | **Android:** Mixes Expo Modules v2 with the legacy Android API (AES). |
+| [expo-device](https://docs.expo.dev/versions/latest/sdk/device/) | 58.0.5 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
+| [expo-keep-awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/) | 58.0.4 | ✅ | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
+| [expo-constants](https://docs.expo.dev/versions/latest/sdk/constants/) | — | 🟡 | ❌ | **iOS:** Objective-C sources; reads the app manifest Expo tooling generates.<br>**Android:** Legacy Android API. |
+| [expo-sharing](https://docs.expo.dev/versions/latest/sdk/sharing/) | — | 🟡 | ❌ | **Android:** Not on Expo Modules v2 on npm yet (already migrated in Expo's repository). |
+| [expo-store-review](https://docs.expo.dev/versions/latest/sdk/storereview/) | — | 🟡 | ❌ | **iOS:** Its JS imports `expo-constants` and React Native `Linking`.<br>**Android:** Legacy Android API. |
+| [expo-localization](https://docs.expo.dev/versions/latest/sdk/localization/) | — | ❌ | ❌ | **iOS:** Imports React Native `RCTI18nUtil` (right-to-left layout).<br>**Android:** Legacy Android API. |
+| [expo-notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) | — | ❌ | ❌ | **iOS:** App delegate hooks, permissions, task manager.<br>**Android:** Legacy Android API, Firebase services. |
 
-| Module (tested version) | iOS | Android | Notes |
-|---|---|---|---|
-| [expo-application](https://docs.expo.dev/versions/latest/sdk/application/) 58.1.2 | ✅ Supported | ✅ Supported |  |
-| [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) 58.0.7 | ✅ Supported | ✅ Supported |  |
-| [expo-battery](https://docs.expo.dev/versions/latest/sdk/battery/) 58.0.4 | ✅ Supported | ❌ Not supported | Android: Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published). |
-| [expo-clipboard](https://docs.expo.dev/versions/latest/sdk/clipboard/) 58.0.4 | ✅ Supported | ❌ Not supported | iOS: The ClipboardPasteButton view is not supported (no native views). Android: The npm release still uses the legacy Android module API, which needs React Native. Expo has migrated it to Expo Modules v2 in its repository; it will work once that is published. |
-| [expo-crypto](https://docs.expo.dev/versions/latest/sdk/crypto/) 58.0.9 | ✅ Supported | ❌ Not supported | Android: Mixes Expo Modules v2 with the legacy Android module API (AES module). |
-| [expo-device](https://docs.expo.dev/versions/latest/sdk/device/) 58.0.5 | ✅ Supported | ❌ Not supported | Android: Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published). |
-| [expo-keep-awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/) 58.0.4 | ✅ Supported | ❌ Not supported | Android: Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published). |
-| [expo-constants](https://docs.expo.dev/versions/latest/sdk/constants/) | 🟡 Not tested yet | ❌ Not supported | iOS: Has Objective-C sources and reads the app manifest that Expo's build tooling generates. Android: Legacy Android module API. |
-| [expo-sharing](https://docs.expo.dev/versions/latest/sdk/sharing/) | 🟡 Not tested yet | ❌ Not supported | Android: Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published). |
-| [expo-store-review](https://docs.expo.dev/versions/latest/sdk/storereview/) | 🟡 Not tested yet | ❌ Not supported | iOS: Its JavaScript imports expo-constants and React Native's Linking, which need shims. Android: Legacy Android module API. |
-| [expo-localization](https://docs.expo.dev/versions/latest/sdk/localization/) | ❌ Not supported | ❌ Not supported | iOS: Imports React Native's RCTI18nUtil (right-to-left layout), which has no NitroUI equivalent yet. Android: Legacy Android module API. |
-| [expo-notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) | ❌ Not supported | ❌ Not supported | iOS: Needs app delegate subscribers, permission flows and the task manager. Android: Legacy Android module API, Firebase services and receivers. |
+✅ supported and verified · 🟡 not tested yet · ❌ not supported. Expo SDK 58
+(expo-modules-core 58.0.30). Generated from
+[`compatibility.json`](packages/nitro-expo/compatibility.json), which also decides what `nitro-expo link` builds.
 <!-- compatibility-table:end -->
 
-**Why do most modules not work on Android yet?** Expo is moving its Android modules to a new runtime,
-*Expo Modules v2*, which runs without React Native. nitro-expo hosts that runtime. Modules whose npm release
-still uses the previous Android API depend on React Native internals and cannot run in a NitroUI app. Expo has
-already migrated several of them in its repository (clipboard, device, battery, keep-awake, sharing); they will
-work once Expo publishes those versions. iOS has no such split: both Expo module styles work.
+<details>
+<summary><b>Why do most modules not work on Android yet?</b></summary>
 
-Native views (for example `ClipboardPasteButton`) are not supported on either platform: importing a module
-that declares one is fine, rendering the view logs a warning and renders nothing.
+<br>
 
-## Quick start
+Expo is moving its Android modules to a new runtime, *Expo Modules v2*, which runs without React Native, and
+nitro-expo hosts that runtime. Modules whose npm release still uses the previous Android API depend on React
+Native internals and cannot run in a NitroUI app. Expo has already migrated several of them in its repository
+(clipboard, device, battery, keep-awake, sharing); they will work once Expo publishes those versions. iOS has no
+such split: both Expo module styles work.
 
-From the root of a NitroUI app (`bunx create-nitro-ui`):
+</details>
+
+## Getting started
+
+**1. Set up your NitroUI app** (created with `bunx create-nitro-ui`), from its root:
 
 ```bash
-bunx nitro-expo setup
+bunx nitro-expo@beta setup
 ```
+
+**2. Add Expo modules**, with versions from the Expo SDK 58 release (see the table):
 
 ```bash
 bun add expo-haptics@58.0.7
 ```
 
-Then build as usual (`bun run ios`, `bun run android`) and use the module as in any Expo app:
+**3. Build and run as usual** (`bun run ios`, `bun run android`) and import the modules as in any Expo app.
 
-```tsx
-import * as Haptics from 'expo-haptics'
-
-await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-```
-
-Pick module versions from the Expo SDK 58 release, as listed in the compatibility table. Newer SDKs are not
-supported yet.
-
-### What `nitro-expo setup` changes
-
-It runs once, only adds what is missing, and prints every change:
-
-| Change | Why |
-|---|---|
-| Adds `nitro-expo` and three small packages under the names `expo`, `expo-modules-core` and `react-native` | Expo module packages import those names; in a NitroUI app they resolve to stand-ins backed by NitroUI |
-| Sets `postinstall` to `nitro-expo link && nitro-ui prepare` | `nitro-expo link` prepares the native build from your Expo modules before NitroUI's own step |
-| `bunfig.toml`: `[install] peer = false` | Expo packages list React Native as a peer dependency; it must never be installed |
-| iOS deployment target 16.4, and a one-line patch of `nitro-ui-cli` | Expo's Swift code needs iOS 16.4; NitroUI 0.2 generates its app package for iOS 16.0 |
-| `import 'nitro-expo/install'` as the first line of `src/index.tsx` | Starts Expo's runtime before any Expo module loads |
-
-Setup stops if your app already depends on the real `expo` or `react-native`.
-
-### Choosing modules
-
-`nitro-expo link` builds every Expo module in your dependencies that is marked supported for the platform,
-and prints what it did:
+That's it. `bun install` now prepares the Expo modules before NitroUI's own step, and prints what it did:
 
 ```
 expo-haptics
@@ -86,85 +92,130 @@ expo-haptics
   Android: linked
 expo-device
   iOS:     linked
-  Android: skipped (unsupported): Legacy Android module API on npm (...)
+  Android: skipped (unsupported): Not on Expo Modules v2 on npm yet (...)
 ```
 
-To try a module that is not tested yet, or to leave one out, add this to your app's `package.json`:
+<details>
+<summary><b>What does <code>nitro-expo setup</code> change?</b></summary>
+
+<br>
+
+It only adds what is missing, prints every change, and stops if your app depends on the real `expo` or
+`react-native`.
+
+| Change | Why |
+|---|---|
+| Adds `nitro-expo`, and three small packages under the names `expo`, `expo-modules-core` and `react-native` | Expo module packages import those names; in a NitroUI app they resolve to stand-ins backed by NitroUI |
+| `postinstall`: `nitro-expo link && nitro-ui prepare` | Prepares the native build from your Expo modules before NitroUI's own step |
+| `bunfig.toml`: `[install] peer = false` | Expo packages list React Native as a peer dependency; it must never be installed |
+| iOS deployment target 16.4, plus a one-line patch of `nitro-ui-cli` | Expo's Swift code needs iOS 16.4; NitroUI 0.2 generates its app package for iOS 16.0 |
+| `import 'nitro-expo/install'` as the first line of `src/index.tsx` | Starts Expo's runtime before any Expo module loads |
+
+</details>
+
+<details>
+<summary><b>Choosing modules</b></summary>
+
+<br>
+
+`nitro-expo link` builds every Expo module in your dependencies that is supported on the platform. To try a
+module that is not tested yet, or to leave one out:
 
 ```json
 "nitroExpo": { "include": ["expo-sharing"], "exclude": ["expo-crypto"] }
 ```
 
-Expo modules of your own (local modules) are linked too, as long as they use the iOS module API or Expo
-Modules v2 on Android.
+Your own local Expo modules are built too, as long as they use the iOS module API and, on Android, Expo
+Modules v2.
+
+Importing a module that is not built for the current platform throws, as in Expo when a native module is
+missing. Load such modules only where they work, for example `await import('expo-device')` behind a
+`Platform.OS` check.
+
+</details>
 
 ### Requirements
 
-- NitroUI 0.2 and Bun.
-- iOS 16.4 or later (set by `setup`).
-- Android: JDK 17 and NDK 29.0.14206865, as NitroUI requires.
-- Android release builds with R8: NitroUI 0.2 itself needs keep rules (see
-  [example/android/app/proguard-rules.pro](example/android/app/proguard-rules.pro)); nitro-expo ships its own.
+| | |
+|---|---|
+| NitroUI | 0.2, with Bun |
+| Expo modules | SDK 58 releases |
+| iOS | 16.4 or later (set by `setup`), Xcode 27 |
+| Android | JDK 17 and NDK 29.0.14206865, as NitroUI requires |
 
 ## How it works
 
-nitro-expo does not reimplement Expo. It compiles Expo's published native code unchanged against NitroUI's
-Hermes engine and replaces only the parts that belong to React Native:
+nitro-expo does not reimplement Expo. It compiles Expo's published native code against NitroUI's Hermes engine
+and only replaces the parts that belong to React Native.
 
-- **iOS**: `expo-modules-core` and `expo-modules-jsi` are built from source with Swift Package Manager. A
-  small host hands NitroUI's JavaScript runtime to Expo through its public `AppContext.setRuntime` API. About
-  25 React Native symbols get inert stand-ins, and 5 files tied to React Native views are replaced.
-- **Android**: Expo Modules v2, which Expo publishes on Maven Central and designed to run without React
-  Native, is attached to NitroUI's runtime through its public `AttachedRuntime` API.
-- **JavaScript**: three small packages answer to the names `expo`, `expo-modules-core` and `react-native`,
-  with the parts of their APIs that Expo module packages use.
+```mermaid
+flowchart LR
+  app["Your NitroUI app<br/><code>import 'expo-haptics'</code>"] --> js["JS stand-ins<br/>expo · expo-modules-core · react-native"]
+  js --> host["nitro-expo host"]
+  host -->|iOS: AppContext.setRuntime| ios["expo-modules-core + expo-modules-jsi<br/>compiled from source"]
+  host -->|Android: AttachedRuntime| android["Expo Modules v2<br/>from Maven Central"]
+  ios --> modules["Expo modules<br/>unchanged"]
+  android --> modules
+  hermes[("NitroUI's Hermes")] -.-> host
+```
 
-Every deviation from Expo is declared in a JSON file with its reason, so moving to a new Expo release is a
-recompile in which the compiler lists what changed. The full design, the decisions and every measurement are
-in [docs/REPORT.md](docs/REPORT.md).
+- **iOS:** `expo-modules-core` and `expo-modules-jsi` are built with Swift Package Manager. A small host hands
+  NitroUI's JavaScript runtime to Expo through its public `AppContext.setRuntime` API. About 25 React Native
+  symbols get inert stand-ins, and 5 files tied to React Native views are replaced.
+- **Android:** Expo Modules v2, which Expo publishes on Maven Central and designed to run without React Native,
+  is attached to NitroUI's runtime through its public `AttachedRuntime` API.
+- **JavaScript:** three small packages answer to `expo`, `expo-modules-core` and `react-native`, with the parts
+  of their APIs that Expo module packages use.
+
+Every deviation from Expo is declared in a JSON file with its reason, so a new Expo release is a recompile in
+which the compiler lists what changed. The full design and every measurement are in
+[docs/REPORT.md](docs/REPORT.md).
 
 ## Performance
 
-Measured in Release builds on the simulator and emulator ([details](docs/REPORT.md), section 10):
+Release builds on the simulator and emulator ([methodology](bench/README.md), [results](docs/REPORT.md)):
 
-| | iOS | Android |
-|---|---|---|
-| Synchronous call, Expo module through nitro-expo | 27 ns | 43 ns |
-| Same call, same module in an Expo app on React Native | 25 ns | 56 ns |
-| Same call, Nitro module | 33 ns | 55 ns |
-| Async call, Expo module through nitro-expo | 3.0 µs | 2.3 µs |
-| Same call in an Expo app on React Native | 3.2 µs | 2.6 µs |
-| Starting Expo's runtime at app launch | 12 ms | 4.5 ms |
+| Call | nitro-expo | Expo app (React Native) | Nitro module |
+|---|:---:|:---:|:---:|
+| Synchronous, iOS | 27 ns | 25 ns | 33 ns |
+| Synchronous, Android | 43 ns | 56 ns | 55 ns |
+| Async, iOS | 3.0 µs | 3.2 µs | 0.3 µs ¹ |
+| Async, Android | 2.3 µs | 2.6 µs | 1.1 µs ¹ |
+| Expo runtime start-up | 12 ms (iOS) · 4.5 ms (Android) | in React Native's start-up | — |
 
-In short: Expo modules run as fast as they do in an Expo app, and modern Expo modules are as fast as Nitro
-modules for synchronous calls. Nitro stays faster for async functions whose result is ready immediately.
+¹ A Nitro promise that is already resolved. For async work that runs on another thread, Expo modules are as
+fast as Nitro.
 
 ## Known limitations
 
-- No native views (Expo `requireNativeView` components).
-- Importing a module that is not built for the current platform throws, as in Expo when a native module is
-  missing: `Cannot find native module 'ExpoDevice'. nitro-expo did not build it for android...`. Load such
-  modules only where they work, for example with `await import('expo-device')` behind a `Platform.OS` check.
+- No native views (Expo `requireNativeView` components): importing a module that declares one works,
+  rendering the view logs a warning and renders nothing.
 - Android supports only modules published with Expo Modules v2 (see the table).
 - Verified on simulators and emulators only.
-- NitroUI 0.2 issues found along the way (not caused by nitro-expo): it needs keep rules for R8, and it
-  sometimes recreates its Activity on the first launch after `adb install`, which it does not support.
+- NitroUI 0.2 itself needs R8 keep rules for minified Android release builds (see
+  [example/android/app/proguard-rules.pro](example/android/app/proguard-rules.pro)); nitro-expo ships its own.
 
-## Use it from this repository
+## Repository
 
-Until the packages are on npm, pack them and point `setup` at the tarballs:
+| | |
+|---|---|
+| [`packages/nitro-expo`](packages/nitro-expo) | the NitroUI module, the native layer and the CLI |
+| [`packages/*-shim`](packages) | the JS stand-ins for `expo`, `expo-modules-core` and `react-native` |
+| [`example/`](example) | a NitroUI app that calls every supported module |
+| [`bench/`](bench) | the Release benchmark |
+| [`docs/`](docs) | the design study and analyses |
+
+To try unreleased changes in your app, pack the packages and point `setup` at them:
 
 ```bash
 for p in packages/*; do (cd "$p" && bun pm pack --destination ../../dist); done
 cd /path/to/your-nitro-ui-app && bunx /path/to/nitro-expo/packages/nitro-expo/cli/index.ts setup --source /path/to/nitro-expo/dist
 ```
 
-The [example app](example/) shows every supported module, including how to reload the JS runtime.
-
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md): repository layout, how to add a module, how to move to a new Expo
-release, and the rules (never modify Expo or NitroUI sources, English only).
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the layout, how to add a module and how
+to move to a new Expo release; [RELEASING.md](RELEASING.md) explains versions, betas and release candidates.
 
 ## License
 

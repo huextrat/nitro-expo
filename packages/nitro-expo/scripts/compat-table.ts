@@ -15,29 +15,29 @@ const compatibility = JSON.parse(readFileSync(join(moduleRoot, 'compatibility.js
   modules: Record<string, Entry>
 }
 
-const label: Record<Status, string> = { supported: '✅ Supported', untested: '🟡 Not tested yet', unsupported: '❌ Not supported' }
+const label: Record<Status, string> = { supported: '✅', untested: '🟡', unsupported: '❌' }
 const order: Record<Status, number> = { supported: 0, untested: 1, unsupported: 2 }
 const rank = (entry: Entry) => Math.min(order[entry.ios], order[entry.android]) * 3 + Math.max(order[entry.ios], order[entry.android])
 
 const rows = Object.entries(compatibility.modules)
   .sort(([a, x], [b, y]) => rank(x) - rank(y) || a.localeCompare(b))
   .map(([name, entry]) => {
-    const notes = [entry.notes?.ios && `iOS: ${entry.notes.ios}`, entry.notes?.android && `Android: ${entry.notes.android}`]
+    const notes = [entry.notes?.ios && `**iOS:** ${entry.notes.ios}`, entry.notes?.android && `**Android:** ${entry.notes.android}`]
       .filter(Boolean)
-      .join(' ')
-    const version = entry.version ? ` ${entry.version}` : ''
+      .join('<br>')
+    const version = entry.version ?? '—'
     const docs = name === 'expo-store-review' ? 'storereview' : name.replace(/^expo-/, '')
-    return `| [${name}](https://docs.expo.dev/versions/latest/sdk/${docs}/)${version} | ${label[entry.ios]} | ${label[entry.android]} | ${notes} |`
+    return `| [${name}](https://docs.expo.dev/versions/latest/sdk/${docs}/) | ${version} | ${label[entry.ios]} | ${label[entry.android]} | ${notes} |`
   })
 
 const table = [
-  `Expo SDK ${compatibility.expoSdk} (expo-modules-core ${compatibility.expoModulesCore}). Generated from`,
-  '[`packages/nitro-expo/compatibility.json`](packages/nitro-expo/compatibility.json), which also decides what',
-  '`nitro-expo link` builds.',
-  '',
-  '| Module (tested version) | iOS | Android | Notes |',
-  '|---|---|---|---|',
+  '| Module | Tested version | iOS | Android | Notes |',
+  '|---|---|:---:|:---:|---|',
   ...rows,
+  '',
+  `✅ supported and verified · 🟡 not tested yet · ❌ not supported. Expo SDK ${compatibility.expoSdk}`,
+  `(expo-modules-core ${compatibility.expoModulesCore}). Generated from`,
+  '[`compatibility.json`](packages/nitro-expo/compatibility.json), which also decides what `nitro-expo link` builds.',
 ].join('\n')
 
 const start = '<!-- compatibility-table:start -->'

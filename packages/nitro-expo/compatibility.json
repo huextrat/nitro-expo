@@ -21,8 +21,8 @@
       "android": "unsupported",
       "checked": "setStringAsync, getStringAsync, hasStringAsync, onClipboardChanged events",
       "notes": {
-        "ios": "The ClipboardPasteButton view is not supported (no native views).",
-        "android": "The npm release still uses the legacy Android module API, which needs React Native. Expo has migrated it to Expo Modules v2 in its repository; it will work once that is published."
+        "ios": "No `ClipboardPasteButton` (native view).",
+        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository)."
       }
     },
     "expo-device": {
@@ -30,64 +30,74 @@
       "ios": "supported",
       "android": "unsupported",
       "checked": "modelName, osName, osVersion, getDeviceTypeAsync",
-      "notes": { "android": "Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published)." }
+      "notes": {
+        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository)."
+      }
     },
     "expo-battery": {
       "version": "58.0.4",
       "ios": "supported",
       "android": "unsupported",
       "checked": "getBatteryLevelAsync, getBatteryStateAsync",
-      "notes": { "android": "Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published)." }
+      "notes": {
+        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository)."
+      }
     },
     "expo-keep-awake": {
       "version": "58.0.4",
       "ios": "supported",
       "android": "unsupported",
       "checked": "activateKeepAwakeAsync, deactivateKeepAwake, isAvailableAsync",
-      "notes": { "android": "Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published)." }
+      "notes": {
+        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository)."
+      }
     },
     "expo-crypto": {
       "version": "58.0.9",
       "ios": "supported",
       "android": "unsupported",
       "checked": "digestStringAsync (SHA-256), randomUUID",
-      "notes": { "android": "Mixes Expo Modules v2 with the legacy Android module API (AES module)." }
+      "notes": {
+        "android": "Mixes Expo Modules v2 with the legacy Android API (AES)."
+      }
     },
     "expo-sharing": {
       "ios": "untested",
       "android": "unsupported",
-      "notes": { "android": "Legacy Android module API on npm (migrated to Expo Modules v2 in Expo's repository, not yet published)." }
+      "notes": {
+        "android": "Not on Expo Modules v2 on npm yet (already migrated in Expo's repository)."
+      }
     },
     "expo-store-review": {
       "ios": "untested",
       "android": "unsupported",
       "notes": {
-        "ios": "Its JavaScript imports expo-constants and React Native's Linking, which need shims.",
-        "android": "Legacy Android module API."
+        "ios": "Its JS imports `expo-constants` and React Native `Linking`.",
+        "android": "Legacy Android API."
       }
     },
     "expo-constants": {
       "ios": "untested",
       "android": "unsupported",
       "notes": {
-        "ios": "Has Objective-C sources and reads the app manifest that Expo's build tooling generates.",
-        "android": "Legacy Android module API."
+        "ios": "Objective-C sources; reads the app manifest Expo tooling generates.",
+        "android": "Legacy Android API."
       }
     },
     "expo-localization": {
       "ios": "unsupported",
       "android": "unsupported",
       "notes": {
-        "ios": "Imports React Native's RCTI18nUtil (right-to-left layout), which has no NitroUI equivalent yet.",
-        "android": "Legacy Android module API."
+        "ios": "Imports React Native `RCTI18nUtil` (right-to-left layout).",
+        "android": "Legacy Android API."
       }
     },
     "expo-notifications": {
       "ios": "unsupported",
       "android": "unsupported",
       "notes": {
-        "ios": "Needs app delegate subscribers, permission flows and the task manager.",
-        "android": "Legacy Android module API, Firebase services and receivers."
+        "ios": "App delegate hooks, permissions, task manager.",
+        "android": "Legacy Android API, Firebase services."
       }
     }
   }

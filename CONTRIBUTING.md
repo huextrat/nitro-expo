@@ -82,7 +82,7 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
 4. Add a call to `checkModules()` in `example/src/ExpoDemo.tsx` that exercises the module, and run it on
    both platforms.
 5. Record what you checked in `compatibility.json` (`version`, `checked`, `notes`), then regenerate the
-   README table: `bun packages/nitro-expo/scripts/compat-table.ts`.
+   README table: `bun packages/nitro-expo/scripts/compat-table.ts`, and add a changeset (`bun changeset`).
 
 | Symptom | Where to fix it |
 |---|---|
@@ -107,6 +107,13 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
 4. Run the example (and the benchmark if a hot path changed), then update `compatibility.json`.
 
 For reference, moving from expo-modules-core 58.0.26 to 58.0.30 took three adjustments.
+
+## Before opening a pull request
+
+- `bun run check` (from the repository root): the README compatibility table matches `compatibility.json`.
+  CI runs the same check, plus Android and iOS builds of the example.
+- `bun changeset`: describe your change for the changelog, or `bun changeset --empty` if it needs no release.
+  See [RELEASING.md](RELEASING.md).
 
 ## Rules
 
