@@ -1,8 +1,8 @@
 # Contributing to nitro-expo
 
 Thanks for helping. This guide explains how the project is built and how to make the most common changes.
-For how to use nitro-expo in an app, see the [README](README.md). The full design study, with every
-finding and measurement, is in [docs/REPORT.md](docs/REPORT.md).
+For how to use nitro-expo in an app, see the [README](README.md). How each piece works, and why, is in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## The idea in one paragraph
 
@@ -47,7 +47,7 @@ packages/
   react-native-shim/                   @nitro-expo/react-native: only what Expo module JS imports (Platform)
 example/                               NitroUI app that calls every supported module
 bench/                                 Release benchmark (see bench/README.md)
-docs/                                  design study (REPORT.md) and analyses
+docs/                                  ARCHITECTURE.md (how it works) and PERFORMANCE.md (measurements)
 ```
 
 `link.ts` generates everything under `expo/<module>`, `expo/objc/`, `expo/ExpoModulesCoreHeaders/upstream`,

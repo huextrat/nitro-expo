@@ -1,3 +1,0 @@
-baseline: 37.8 Mo arm64 uncompressed, 29.7 Mo compressed (native 23.6 Mo, dex 12.1 Mo)
-nitro-expo: 38.7 Mo arm64 uncompressed, 30.4 Mo compressed (native 24.1 Mo, dex 12.5 Mo)
-expo-rn: 22.2 Mo arm64 uncompressed, 19.7 Mo compressed (native 15.5 Mo, dex 4.2 Mo)

@@ -32,7 +32,7 @@ struct BlockHolder {
  *
  * NitroUI runs JS on the main thread. Going through Dispatcher::runAsync for every task costs a
  * trip through the main queue, which doubled the cost of Expo's async functions compared to React
- * Native (REPORT.md §10). So tasks go into one FIFO queue, which is drained:
+ * Native (docs/PERFORMANCE.md). So tasks go into one FIFO queue, which is drained:
  *  - by a JS microtask when the task is scheduled from the JS thread (the common case: an async
  *    function called from JS). NitroUI drains microtasks when the current JS entry ends, so the
  *    task runs right after the call that scheduled it, without waiting for the main queue;

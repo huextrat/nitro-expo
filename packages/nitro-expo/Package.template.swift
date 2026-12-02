@@ -1,6 +1,6 @@
 // swift-tools-version: 6.4
 // GENERATED from Package.template.swift by scripts/link.ts. Based on nitro-ui-cli templates/module/Package.swift,
-// plus one target per allowlisted Expo module and the ExpoModulesCoreHeaders dependency.
+// plus one target per Expo module that `link` builds and the ExpoModulesCoreHeaders dependency.
 
 import Foundation
 import PackageDescription

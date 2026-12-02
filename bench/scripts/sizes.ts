@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [platform, ...apps] = process.argv.slice(2)
-const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} Mo`
+const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`
 
 function arm64Size(file: string): number {
   if (statSync(file).size < 8) return statSync(file).size

@@ -1,6 +1,6 @@
 // Replaces expo-modules-core/ios/JS/EXOptimizedFunctionUtils.mm, which binds `@OptimizedFunction`
 // members through React Native's TurboModule utilities (CallbackWrapper, createPromiseAsJSIValue,
-// RuntimeSchedulerBinding). No allowlisted module uses `@OptimizedFunction`; a module that does fails
+// RuntimeSchedulerBinding). No supported module uses `@OptimizedFunction`; a module that does fails
 // loudly at registration instead of misbehaving.
 #import <ExpoModulesCore/EXOptimizedFunctionUtils.h>
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs an already built benchmark app on an iOS simulator N times and keeps the result lines.
 # Usage: bench/scripts/run-ios.sh <simulator-udid> <path/to/App.app> <bundle-id> <label> [runs=5]
-# Writes logs/bench-ios-<label>-run<i>.txt (one line per measurement, plus nitro-expo's install time).
+# Writes bench/results/bench-ios-<label>-run<i>.txt (one line per measurement, plus nitro-expo's install time).
 set -euo pipefail
 udid=$1 app=$2 bundle=$3 label=$4 runs=${5:-5}
 root=$(cd "$(dirname "$0")/../.." && pwd)
@@ -24,7 +24,7 @@ for run in $(seq 1 "$runs"); do
   {
     grep -oE 'AppContext installed in [0-9.]+ ms' "$capture" | head -1 || true
     grep -oE '\[bench\] [a-z-]+ +(firstAccess|noop|add|noopAsync|noopAsyncHop) +median.*' "$capture"
-  } > "$root/logs/bench-ios-$label-run$run.txt"
+  } > "$root/bench/results/bench-ios-$label-run$run.txt"
   rm -f "$capture"
-  echo "run $run: $(wc -l < "$root/logs/bench-ios-$label-run$run.txt") lines"
+  echo "run $run: $(wc -l < "$root/bench/results/bench-ios-$label-run$run.txt") lines"
 done
