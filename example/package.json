@@ -14,6 +14,7 @@
     "expo-keep-awake": "58.0.4",
     "expo-modules-core": "link:../packages/expo-modules-core-shim",
     "expo-sharing": "58.0.24",
+    "expo-store-review": "58.0.3",
     "nitro-expo": "workspace:*",
     "nitro-ui-cli": "0.2.0",
     "nitro-ui-core": "0.2.0",
@@ -44,6 +45,7 @@
     "typescript": "7.0.2"
   },
   "patchedDependencies": {
-    "nitro-ui-cli@0.2.0": "patches/nitro-ui-cli@0.2.0.patch"
+    "nitro-ui-cli@0.2.0": "patches/nitro-ui-cli@0.2.0.patch",
+    "nitro-ui-bundler@0.2.0": "patches/nitro-ui-bundler@0.2.0.patch"
   }
 }

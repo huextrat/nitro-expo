@@ -109,19 +109,29 @@ function setup(source: string | undefined) {
     changes.push(`postinstall: ${scripts.postinstall}`)
   }
 
-  // 3. iOS 16.4: Expo's Swift code needs it; nitro-ui-cli 0.2 writes iOS 16.0 into the app package.
+  // 3. Patches to NitroUI packages, for its current version:
+  //    - nitro-ui-cli writes iOS 16.0 into the app package; Expo's Swift code needs iOS 16.4.
+  //    - nitro-ui-bundler does not resolve platform files (Module.ios.js, Module.native.js), where Expo
+  //      packages keep their native bindings.
   const cliVersion = installedVersion('nitro-ui-cli') ?? dependencies['nitro-ui-cli'].replace(/^[\^~]/, '')
-  const patch = `nitro-ui-cli@${cliVersion}.patch`
-  if (existsSync(join(packageRoot, 'patches', patch))) {
-    const patched: Record<string, string> = (manifest.patchedDependencies ??= {})
-    if (patched[`nitro-ui-cli@${cliVersion}`] === undefined) {
-      mkdirSync(join(appRoot, 'patches'), { recursive: true })
-      copyFileSync(join(packageRoot, 'patches', patch), join(appRoot, 'patches', patch))
-      patched[`nitro-ui-cli@${cliVersion}`] = `patches/${patch}`
-      changes.push(`patches/${patch} (app package targets iOS 16.4)`)
+  // The bundler is a dependency of nitro-ui-cli, pinned to an exact version.
+  const bundlerVersion = installedManifest('nitro-ui-cli')?.dependencies?.['nitro-ui-bundler'] ?? cliVersion
+  const nitroPatches = [
+    { name: 'nitro-ui-cli', version: cliVersion, why: 'app package targets iOS 16.4' },
+    { name: 'nitro-ui-bundler', version: bundlerVersion, why: 'bundler resolves .ios.js / .android.js / .native.js files' },
+  ]
+  const patched: Record<string, string> = (manifest.patchedDependencies ??= {})
+  for (const { name, version, why } of nitroPatches) {
+    const patch = `${name}@${version}.patch`
+    if (!existsSync(join(packageRoot, 'patches', patch))) {
+      console.warn(`nitro-expo: no patch for ${name} ${version} (${why}). See the README.`)
+      continue
     }
-  } else {
-    console.warn(`nitro-expo: no patch for nitro-ui-cli ${cliVersion}. If iOS builds fail with "requires minimum platform version 16.4", see the README.`)
+    if (patched[`${name}@${version}`] !== undefined) continue
+    mkdirSync(join(appRoot, 'patches'), { recursive: true })
+    copyFileSync(join(packageRoot, 'patches', patch), join(appRoot, 'patches', patch))
+    patched[`${name}@${version}`] = `patches/${patch}`
+    changes.push(`patches/${patch} (${why})`)
   }
   writeJson(manifestPath, manifest)
   changes.push(...raiseIOSDeploymentTarget())
@@ -152,9 +162,13 @@ function setup(source: string | undefined) {
   console.log('\nNext: add Expo modules (e.g. `bun add expo-haptics`), then `bun install` and build as usual.')
 }
 
-function installedVersion(name: string): string | undefined {
+function installedManifest(name: string): Record<string, any> | undefined {
   const path = join(appRoot, 'node_modules', name, 'package.json')
-  return existsSync(path) ? readJson(path).version : undefined
+  return existsSync(path) ? readJson(path) : undefined
+}
+
+function installedVersion(name: string): string | undefined {
+  return installedManifest(name)?.version
 }
 
 function raiseIOSDeploymentTarget(): string[] {

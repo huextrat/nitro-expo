@@ -46,7 +46,7 @@ packages/
     patches/                           nitro-ui-cli patch (iOS 16.4), copied into apps by `setup`
   expo-modules-core-shim/              @nitro-expo/expo-modules-core: the JS API of expo-modules-core
   expo-shim/                           @nitro-expo/expo: re-exports the previous one
-  react-native-shim/                   @nitro-expo/react-native: only what Expo module JS imports (Platform, AppState...)
+  react-native-shim/                   @nitro-expo/react-native: only what Expo module JS imports (Platform, Linking...)
 example/                               NitroUI app that calls every supported module
 bench/                                 Release benchmark (see bench/README.md)
 docs/                                  ARCHITECTURE.md (how it works) and PERFORMANCE.md (measurements)
