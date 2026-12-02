@@ -13,7 +13,7 @@ concurrency: release
 permissions:
   contents: write # version commits and tags
   pull-requests: write # the "Version packages" pull request
-  id-token: write # npm trusted publishing (provenance), no npm token stored in the repository
+  id-token: write # npm trusted publishing: no npm token is stored in the repository
 
 jobs:
   release:
@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm 11.5.1 or later.
+      # Trusted publishing needs npm 11.5.1 or later (11.21 for dist-tags), and Node 22.14 or later.
       - run: npm install -g npm@latest
       - run: bun install --frozen-lockfile
       - uses: changesets/action@v2
@@ -40,7 +40,6 @@ jobs:
           pr-title: 'chore: version packages'
           commit-message: 'chore: version packages'
           github-token: ${{ secrets.GITHUB_TOKEN }}
-        env:
-          NPM_CONFIG_PROVENANCE: true
-          # Only for the first publication, before trusted publishing is configured (RELEASING.md).
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # No npm token: npm trusted publishing authenticates this workflow with its OIDC token and adds
+        # provenance. Each package lists this repository and release.yml as its trusted publisher
+        # (RELEASING.md).
