@@ -1,0 +1,47 @@
+{
+  "dependencies": {
+    "app-bench": "workspace:*",
+    "bench-harness": "workspace:*",
+    "expo": "link:../packages/expo-shim",
+    "expo-application": "~58.1.2",
+    "expo-battery": "~58.0.3",
+    "expo-bench": "workspace:*",
+    "expo-clipboard": "58.0.4",
+    "expo-crypto": "~58.0.7",
+    "expo-device": "~58.0.5",
+    "expo-haptics": "58.0.7",
+    "expo-keep-awake": "~58.0.3",
+    "expo-modules-core": "link:../packages/expo-modules-core-shim",
+    "nitro-expo": "workspace:*",
+    "nitro-ui-cli": "0.2.0",
+    "nitro-ui-core": "0.2.0",
+    "nitro-ui-glass": "0.2.0",
+    "nitro-ui-navigation": "0.2.0",
+    "nitro-ui-renderer": "0.2.0",
+    "react": "19.3.0",
+    "react-native": "link:../packages/react-native-shim"
+  },
+  "workspaces": [
+    "Modules/*",
+    "../packages/*",
+    "../bench/expo-bench",
+    "../bench/bench-harness"
+  ],
+  "name": "expocompatdemo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "nitro-expo link && nitro-ui prepare",
+    "start": "nitro-ui start",
+    "ios": "nitro-ui ios",
+    "android": "nitro-ui android",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  },
+  "patchedDependencies": {
+    "nitro-ui-cli@0.2.0": "patches/nitro-ui-cli@0.2.0.patch"
+  }
+}

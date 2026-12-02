@@ -1,0 +1,3 @@
+[install]
+# Expo packages declare react-native as a peer; NitroUI apps must never install it.
+peer = false
