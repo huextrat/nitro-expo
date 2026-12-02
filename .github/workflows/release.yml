@@ -43,6 +43,7 @@ jobs:
       - run: npm install -g npm@latest
       - run: bun install --frozen-lockfile
       - uses: changesets/action@v2
+        id: changesets
         with:
           version-script: bun run version-packages
           publish-script: bun run release
@@ -52,3 +53,15 @@ jobs:
         # No npm token: npm trusted publishing authenticates this workflow with its OIDC token and adds
         # provenance. Each package lists this repository and release.yml as its trusted publisher
         # (RELEASING.md).
+      # changesets creates one GitHub release per package, and GitHub marks the last one created as
+      # "Latest". Point it at nitro-expo, the package people install (stable versions only).
+      - name: Mark nitro-expo's release as the latest
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PUBLISHED: ${{ steps.changesets.outputs['published-packages'] }}
+        run: |
+          version=$(jq -r '.[] | select(.name == "nitro-expo") | .version' <<< "$PUBLISHED")
+          if [ -n "$version" ] && [[ "$version" != *-* ]]; then
+            gh release edit "nitro-expo@$version" --repo "$GITHUB_REPOSITORY" --latest
+          fi
