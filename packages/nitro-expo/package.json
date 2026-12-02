@@ -43,6 +43,8 @@
     "expo/ExpoModulesCoreHeaders/umbrella.json",
     "expo/ExpoModulesCoreHeaders/overlay",
     "expo/ExpoModulesCoreHeaders/shims",
+    "expo/ExpoModulesJSI/Package.template.swift",
+    "expo/ExpoModulesJSI/shims",
     "patches",
     "Package.template.swift",
     "nitro.json",
@@ -51,7 +53,7 @@
   ],
   "dependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "expo-modules-core-native": "npm:expo-modules-core@58.0.30"
+    "expo-modules-core-native": "npm:expo-modules-core@58.2.0"
   },
   "nitroUI": {
     "android": {

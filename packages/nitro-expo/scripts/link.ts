@@ -2,7 +2,8 @@
 //
 // Layout produced (all symlinks, nothing is copied or patched):
 //   expo/<npm-name>                               -> <app>/node_modules/<npm-name>   (one per linked module)
-//   expo/ExpoModulesCoreHeaders/upstream/<pkg>    -> <app>/node_modules/<pkg>         (expo-modules-core, -jsi, -macros)
+//   expo/ExpoModulesCoreHeaders/upstream/<pkg>    -> <app>/node_modules/<pkg>         (expo-modules-core, -macros)
+//   expo/ExpoModulesJSI/upstream/expo-modules-jsi -> <app>/node_modules/expo-modules-jsi
 //
 // Expo's own SwiftPM integration uses the same trick (expo/scripts/spm/README.md, "direct/"):
 // each module's checked-in Package.swift depends on `../ExpoModulesCoreHeaders`, which SwiftPM
@@ -21,7 +22,15 @@ const appRoot = resolve(process.argv[2] ?? process.cwd())
 // The app can adjust that in its package.json: "nitroExpo": { "include": [...], "exclude": [...] }.
 type Platform = 'ios' | 'android'
 type Status = 'supported' | 'untested' | 'unsupported'
-type Compatibility = { modules: Record<string, { ios?: Status; android?: Status; notes?: Partial<Record<Platform, string>> }> }
+type Compatibility = {
+  modules: Record<string, {
+    ios?: Status
+    android?: Status
+    notes?: Partial<Record<Platform, string>>
+    // Folders of the module's ios/ directory that are not compiled, each with its reason.
+    iosExclude?: Record<string, string>
+  }>
+}
 const compatibility = JSON.parse(readFileSync(join(moduleRoot, 'compatibility.json'), 'utf8')) as Compatibility
 const appManifest = JSON.parse(readFileSync(join(appRoot, 'package.json'), 'utf8'))
 const appConfig = (appManifest.nitroExpo ?? {}) as { include?: string[]; exclude?: string[] }
@@ -74,6 +83,7 @@ function isSymlink(path: string) {
 
 const expoDir = join(moduleRoot, 'expo')
 const headersDir = join(expoDir, 'ExpoModulesCoreHeaders')
+const jsiDir = join(expoDir, 'ExpoModulesJSI')
 
 // 1. Core packages, resolved the way expo-modules-core itself resolves them.
 // The real expo-modules-core is installed under the alias `expo-modules-core-native` (native
@@ -82,7 +92,8 @@ const headersDir = join(expoDir, 'ExpoModulesCoreHeaders')
 // an alias because the name `expo-modules-core` belongs to the JS stand-in in the app.
 const core = packageDir('expo-modules-core-native', moduleRoot)
 link(join(headersDir, 'upstream/expo-modules-core'), core)
-link(join(headersDir, 'upstream/expo-modules-jsi'), packageDir('expo-modules-jsi', core))
+rmSync(join(headersDir, 'upstream/expo-modules-jsi'), { force: true }) // now in its own package, below
+link(join(jsiDir, 'upstream/expo-modules-jsi'), packageDir('expo-modules-jsi', core))
 link(join(headersDir, 'upstream/expo-modules-macros'), packageDir('expo-modules-macros', core))
 
 // 1b. Flattened `<ExpoModulesCore/X.h>` include tree and the clang module `ExpoModulesCore`, which the
@@ -159,7 +170,7 @@ writeFileSync(join(headersDir, 'generated/sources.json'), JSON.stringify({
 //    (58.0.7 on npm declares no dependencies and expects Expo's plugin to inject them; later
 //    revisions depend on `../ExpoModulesCoreHeaders`). nitro-expo/Package.swift declares one target
 //    per module instead, over the module's unchanged `ios/` sources.
-const keep = new Set(['ExpoModulesCoreHeaders', 'modules.generated.json'])
+const keep = new Set(['ExpoModulesCoreHeaders', 'ExpoModulesJSI', 'modules.generated.json'])
 const providers: { module: string; target: string; classes: string[]; exclude: string[]; objc: boolean }[] = []
 const objcRoot = join(expoDir, 'objc')
 rmSync(objcRoot, { recursive: true, force: true })
@@ -169,8 +180,10 @@ for (const name of expoModules.filter((m) => existsSync(join(packageDir(m), 'ios
   keep.add(name)
   link(join(expoDir, name), dir)
   const iosDir = join(dir, 'ios')
-  const files = listFiles(iosDir)
-  const nonSwift = files.filter((f) => !f.endsWith('.swift'))
+  const allFiles = listFiles(iosDir)
+  const skipped = Object.keys(compatibility.modules[name]?.iosExclude ?? {})
+  const files = allFiles.filter((f) => !skipped.some((folder) => f.startsWith(`${folder}/`)))
+  const nonSwift = allFiles.filter((f) => !files.includes(f) || !f.endsWith('.swift'))
   const target = targetName(dir)
   const objc = linkObjcTarget(name, dir, target, files)
   providers.push({ module: name, target, classes: findModuleClasses(iosDir), exclude: nonSwift, objc })
@@ -285,7 +298,9 @@ const coreTemplate = readFileSync(join(headersDir, 'Package.template.swift'), 'u
 writeFileSync(join(headersDir, 'Package.swift'), coreTemplate
   .replace('/*@@SWIFT_SOURCES@@*/', lit(swiftSources))
   .replace('@@SWIFT_SYNTAX_VERSION@@', swiftSyntaxVersion())
+  .replace('@@EXPO_MODULES_CORE_VERSION@@', JSON.parse(readFileSync(join(core, 'package.json'), 'utf8')).version)
   .replace('/*@@OBJC_SOURCES@@*/', lit(selection.objcSources.map((f) => `upstream/expo-modules-core/ios/${f}`))))
+writeFileSync(join(jsiDir, 'Package.swift'), readFileSync(join(jsiDir, 'Package.template.swift'), 'utf8'))
 const moduleTemplate = readFileSync(join(moduleRoot, 'Package.template.swift'), 'utf8')
 writeFileSync(join(moduleRoot, 'Package.swift'), moduleTemplate.replace('/*@@EXPO_MODULES@@*/',
   providers.map((p) => `ExpoModule(module: ${JSON.stringify(p.module)}, target: ${JSON.stringify(p.target)}, exclude: [${lit(p.exclude)}], objc: ${p.objc})`).join(', ')))

@@ -26,12 +26,14 @@ packages/
     ios/ExpoHost.swift                 creates Expo's AppContext for each JS runtime
     Package.template.swift             SwiftPM manifest template: one target per Expo module
     expo/ExpoModulesCoreHeaders/       replaces the "ExpoModulesCoreHeaders" package Expo generates
-      Package.template.swift           targets: jsi, ExpoModulesJSI(-Cxx), React (stub), ExpoModulesCore(ObjC)
+      Package.template.swift           targets: React (stub), ExpoModulesCore(ObjC), macros
       core-sources.json                which expo-modules-core files are compiled, and why
       umbrella.json                    Objective-C headers exposed to expo-modules-core's Swift
       shims/React                      inert stand-ins for the ~25 React Native symbols the core names
-      shims/jsi                        re-exports HermesJSI under the name `jsi`, plus the JSI API level
       overlay/objc                     5 replacements for React Native-bound .mm files (Fabric views, RCTHost...)
+    expo/ExpoModulesJSI/               expo-modules-jsi, a separate package as upstream
+      Package.template.swift           targets: jsi, ExpoModulesJSI-Cxx, ExpoModulesJSI
+      shims/jsi                        re-exports HermesJSI under the name `jsi`, plus the JSI API level
     android/
       nitro-ui.gradle                  applied by NitroUI to its :runtime library: Expo Modules v2 (Maven),
                                        Kotlin compiler plugin, module sources, manifests, dependencies, R8 rules
@@ -44,13 +46,13 @@ packages/
     patches/                           nitro-ui-cli patch (iOS 16.4), copied into apps by `setup`
   expo-modules-core-shim/              @nitro-expo/expo-modules-core: the JS API of expo-modules-core
   expo-shim/                           @nitro-expo/expo: re-exports the previous one
-  react-native-shim/                   @nitro-expo/react-native: only what Expo module JS imports (Platform)
+  react-native-shim/                   @nitro-expo/react-native: only what Expo module JS imports (Platform, AppState...)
 example/                               NitroUI app that calls every supported module
 bench/                                 Release benchmark (see bench/README.md)
 docs/                                  ARCHITECTURE.md (how it works) and PERFORMANCE.md (measurements)
 ```
 
-`link.ts` generates everything under `expo/<module>`, `expo/objc/`, `expo/ExpoModulesCoreHeaders/upstream`,
+`link.ts` generates everything under `expo/<module>`, `expo/objc/`, `expo/*/upstream`,
 `include/`, `generated/`, `android/generated/` and the `Package.swift` files. They are git-ignored.
 
 ## Develop with the example app
@@ -106,7 +108,8 @@ After changing `packages/nitro-expo` (sources, templates, compatibility.json), r
 3. Update `core-sources.json`, `umbrella.json` and the stubs; every addition keeps its reason.
 4. Run the example (and the benchmark if a hot path changed), then update `compatibility.json`.
 
-For reference, moving from expo-modules-core 58.0.26 to 58.0.30 took three adjustments.
+For reference, moving from expo-modules-core 58.0.26 to 58.0.30 took three adjustments, and moving to 58.2.0
+one: building expo-modules-jsi as a package of its own (`expo/ExpoModulesJSI`).
 
 ## Before opening a pull request
 

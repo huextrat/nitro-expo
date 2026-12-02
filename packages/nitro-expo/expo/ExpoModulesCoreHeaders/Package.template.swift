@@ -7,13 +7,13 @@
 // precompiled xcframeworks linked against React Native. Here it builds the same upstream sources,
 // unchanged, against NitroUI's Hermes:
 //
-//   jsi                  re-exports NitroUI's HermesJSI under the module name Expo imports
-//   ExpoModulesJSI-Cxx   upstream expo-modules-jsi C++ (JSI only)
-//   ExpoModulesJSI       upstream expo-modules-jsi Swift (Swift 6, C++ interop, library evolution)
 //   React                inert stand-in for the ~15 React symbols the non-view core names
 //   ExpoModulesCoreObjC  upstream ObjC half of expo-modules-core, vended as clang module `ExpoModulesCore`
 //   ExpoModulesCore      upstream Swift half, built with `-import-underlying-module` (SwiftPM has no
 //                        mixed-language targets)
+//
+// expo-modules-jsi and the `jsi` module come from the sibling package ../ExpoModulesJSI, a package of
+// its own as upstream (see its manifest).
 //
 // GENERATED from Package.template.swift by scripts/link.ts (source lists from core-sources.json),
 // so that SwiftPM, which caches manifests by content, sees every change. Relative package paths resolve from the wrapper NitroUI creates at
@@ -25,7 +25,6 @@ import PackageDescription
 
 let here = Context.packageDirectory
 let sources = Sources(swift: [/*@@SWIFT_SOURCES@@*/], objc: [/*@@OBJC_SOURCES@@*/])
-let jsiRoot = "upstream/expo-modules-jsi/apple/Sources"
 
 let package = Package(
   name: "ExpoModulesCoreHeaders",
@@ -38,6 +37,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../../../nitro-hermes"),
+    .package(path: "../ExpoModulesJSI"),
     // For the Swift macro plugin, built from expo-modules-macros' unchanged sources. Same pin as
     // its Package.resolved.
     .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "@@SWIFT_SYNTAX_VERSION@@"),
@@ -77,60 +77,13 @@ let package = Package(
       path: "overlay/macros-plugin"
     ),
     .target(
-      name: "jsi",
-      dependencies: [.product(name: "HermesJSI", package: "nitro-hermes")],
-      path: "shims/jsi",
-      publicHeadersPath: "include"
-    ),
-    .target(
-      name: "ExpoModulesJSI-Cxx",
-      dependencies: [
-        "jsi",
-        .product(name: "HermesJSI", package: "nitro-hermes"),
-        .product(name: "Hermes", package: "nitro-hermes"),
-      ],
-      path: "\(jsiRoot)/ExpoModulesJSI-Cxx",
-      cxxSettings: [
-        .headerSearchPath("include/Public"),
-        // shims/jsi/include holds cxxreact/ReactNativeVersion.h, read by IRuntimeCompat.h.
-        .unsafeFlags(["-fexceptions", "-frtti", "-I\(here)/shims/jsi/include"]),
-      ]
-    ),
-    .target(
-      name: "ExpoModulesJSI",
-      dependencies: ["ExpoModulesJSI-Cxx", "jsi"],
-      path: "\(jsiRoot)/ExpoModulesJSI",
-      swiftSettings: [
-        .swiftLanguageMode(.v6),
-        .interoperabilityMode(.Cxx),
-        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-        .enableUpcomingFeature("InferIsolatedConformances"),
-        .unsafeFlags([
-          // Upstream builds this with -enable-library-evolution so that modules don't need C++
-          // interop. Swift 6.4.2 (Xcode 27.2) then crashes in SILGen on expo-modules-core's
-          // `switch consume result` over a resilient ~Copyable JavaScriptValue
-          // (Core/Functions/AsyncFunctionDefinition.swift:196). nitro-expo builds everything from
-          // source with C++ interop instead, which every NitroUI module already uses.
-          "-Xfrontend", "-clang-header-expose-decls=has-expose-attr",
-          "-Xcc", "-iapinotes-modules", "-Xcc", "\(here)/generated/apinotes",
-          "-Xcc", "-I\(here)/shims/jsi/include",
-          // WORKAROUND (docs/ARCHITECTURE.md): JavaScriptActor.checkIsolated() asserts
-          // that the JS thread is React Native's "com.facebook.react.runtime.JavaScript" thread
-          // (Runtime/JavaScriptActor.swift). NitroUI runs JS on the main thread, so every Debug
-          // dynamic isolation check traps. Release builds of Expo compile the assert out; do the
-          // same here for this module only. Remove once the host can supply the check.
-          "-assert-config", "Release",
-        ]),
-      ]
-    ),
-    .target(
       name: "React",
       path: "shims/React",
       publicHeadersPath: "include"
     ),
     .target(
       name: "ExpoModulesCoreObjC",
-      dependencies: ["React", "jsi", .product(name: "HermesJSI", package: "nitro-hermes")],
+      dependencies: ["React", .product(name: "jsi", package: "ExpoModulesJSI"), .product(name: "HermesJSI", package: "nitro-hermes")],
       path: ".",
       sources: sources.objc + ["overlay/objc"],
       publicHeadersPath: "include",
@@ -139,7 +92,7 @@ let package = Package(
         .headerSearchPath("upstream/expo-modules-core/common/cpp/JSI"),
         .headerSearchPath("upstream/expo-modules-core/common/cpp"),
         .headerSearchPath("shims/React/include"),
-        .define("EXPO_MODULES_CORE_VERSION", to: "58.0.26"),
+        .define("EXPO_MODULES_CORE_VERSION", to: "@@EXPO_MODULES_CORE_VERSION@@"),
         .define("REACT_NATIVE_TARGET_VERSION", to: "0"),
       ],
       cxxSettings: [
@@ -155,7 +108,7 @@ let package = Package(
       name: "ExpoModulesCore",
       dependencies: [
         "ExpoModulesCoreObjC",
-        "ExpoModulesJSI",
+        .product(name: "ExpoModulesJSI", package: "ExpoModulesJSI"),
         "React",
         "ExpoModulesMacrosPlugin",
       ],
