@@ -8,14 +8,18 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "README.md",
     "src"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/huextrat/nitro-expo.git"
+    "url": "https://github.com/huextrat/nitro-expo.git",
+    "directory": "packages/expo-modules-core-shim"
   },
   "description": "Stand-in for the JS side of `expo-modules-core` in NitroUI apps, installed under the name `expo-modules-core` by `nitro-expo setup`: the public API Expo module packages import, backed by `globalThis.expo` (installed natively by nitro-expo).",
   "peerDependencies": {
     "nitro-ui-core": "*"
-  }
+  },
+  "homepage": "https://github.com/huextrat/nitro-expo#readme",
+  "bugs": "https://github.com/huextrat/nitro-expo/issues"
 }
