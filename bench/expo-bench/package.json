@@ -1,0 +1,12 @@
+{
+  "name": "expo-bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Benchmark-only Expo module: the same no-op surface as the Nitro Bench HybridObject.",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "expo-modules-core": "*"
+  }
+}
