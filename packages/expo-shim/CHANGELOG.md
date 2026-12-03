@@ -1,5 +1,15 @@
 # @nitro-expo/expo
 
+## 0.2.0
+
+### Minor Changes
+
+- [#18](https://github.com/huextrat/nitro-expo/pull/18) [`57ee56c`](https://github.com/huextrat/nitro-expo/commit/57ee56ca5fb4d4b6ad966cc2f69375a7ca711a2b) Thanks [@huextrat](https://github.com/huextrat)! - 13 more Expo modules work on iOS: expo-brightness, expo-cellular, expo-document-picker, expo-local-authentication, expo-mail-composer, expo-network, expo-print, expo-screen-capture, expo-secure-store, expo-sensors, expo-sms, expo-speech and expo-video-thumbnails. `@nitro-expo/expo-modules-core` adds `createPermissionHook` (Expo's own implementation), which their `usePermissions` hooks use. expo-image-manipulator is listed as unsupported on iOS: it needs a third-party CocoaPods dependency, which nitro-expo does not add yet.
+
+- [#19](https://github.com/huextrat/nitro-expo/pull/19) [`94499d9`](https://github.com/huextrat/nitro-expo/commit/94499d99a60711b9f02ce0d7f46344389983e7e6) Thanks [@huextrat](https://github.com/huextrat)! - expo-web-browser, expo-image-picker and expo-tracking-transparency work on iOS. The React stand-in adds `RCTErrorWithMessage` and `RCTFatal`, and `@nitro-expo/react-native` adds `processColor` and `Linking.addEventListener`. expo-sqlite is listed as unsupported for now (own SQLite build on iOS, own CMake build on Android, expo-asset).
+
+- [#21](https://github.com/huextrat/nitro-expo/pull/21) [`e25b78b`](https://github.com/huextrat/nitro-expo/commit/e25b78b294b5b7c1d87349f2df72cccc2a7a2d4c) Thanks [@huextrat](https://github.com/huextrat)! - NitroUI 0.3 support: `nitro-expo setup` applies its `nitro-ui-cli` and `nitro-ui-bundler` patches for 0.3.0 too (NitroUI 0.2 keeps working). It now reads the NitroUI version the app declares, so it can run right after a NitroUI upgrade, and it replaces the patches of the previous version. To move an app to NitroUI 0.3: bump the `nitro-ui-*` packages, run `bunx nitro-expo@latest setup`, `bun install`, then `bun run nitro-ui prepare --clean`.
+
 ## 0.1.0
 
 ### Minor Changes
